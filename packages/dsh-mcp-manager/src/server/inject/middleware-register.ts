@@ -362,7 +362,7 @@ async function executeCall(
   if (server === "" || tool === "") throw new Error("ws_mcp_call: server 与 tool 均为必填");
   const { parsed, unit } = await assertCallableTarget(toolCtx, server, root);
   await toolCtx.mw.ensureConnected(unit.root, parsed.server);
-  // agent/toolSet/callId/rootCallId/token 共同构成 nested execution identity。远端分支必须
+  // agent/toolStep/callId/rootCallId/token 共同构成 nested execution identity。远端分支必须
   // 原样保留，才能维持 scope、step admission、PTC parent 判定与取消语义。
   const startTime = Date.now();
   let value: unknown;
@@ -375,8 +375,8 @@ async function executeCall(
       callId: exec.callId,
       ...(exec.rootCallId === undefined ? {} : { rootCallId: exec.rootCallId }),
       // token 即本次调用的身份：子调用以它为 parent，guard 据此区分「模型直呼」与「我方转发」。
-      ...(exec.token === undefined ? {} : { parent: exec.token }),
-      toolSet: exec.toolSet,
+      ...(exec.token === undefined ? {} : { parent: { token: exec.token, host: exec.host } }),
+      toolStep: exec.toolStep,
       deferContext: exec.deferContext,
       concludeTurn: exec.concludeTurn,
       onModelContent: (content: Extract<ToolExecutionResult, { isError: false }>["content"]) => {
@@ -976,7 +976,7 @@ function registerPreExecuteGuard(
       // 这个集合是 mcp__ 直呼**唯一**的放行位（#1014 B5 / I-E）：放行只认「parent 是
       // 飞行中的 ws_mcp_call token」，集合判定之外没有任何按名字或按 (root, server) 的
       // 旁路——那些键可重放，token 不可构造（宿主注册表赋予）。
-      if (exec.parent !== undefined && mw.forwarding.has(exec.parent)) return next();
+      if (exec.parent !== undefined && mw.forwarding.has(exec.parent.token)) return next();
       if (name === "ws_mcp_call") {
         const decision = handleCallGuard(exec.arguments, mw);
         if (decision !== undefined) return decision;

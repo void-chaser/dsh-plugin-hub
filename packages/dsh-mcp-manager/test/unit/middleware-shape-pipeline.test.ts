@@ -400,6 +400,7 @@ async function withFakeExecute(value: unknown, { stale = false }: { stale?: bool
   const { host, tools } = makeHost(new Map([[ROOT, servers]]), {
     execute: async () => ({ isError: false, content: [], value }),
   });
+  tools.register({ name: "ws_mcp_call" });
   tools.register({ name: "mcp__id-py__echo" });
   const mw = trackMw(new McpMiddleware(host as unknown as MiddlewareHost));
   const entries: Array<[string, DiskSeedEntry]> = [
@@ -575,6 +576,7 @@ describe("B18 红测a：callTool 应用 server.toolCallTimeoutMs", () => {
       toolCallTimeoutMs: 100,
     };
     const { host, tools } = makeHost(new Map([[ROOT, [server]]]), { execute });
+    tools.register({ name: "ws_mcp_call" });
     tools.register({ name: "mcp__id-s1__t1" });
     const mw = trackMw(new McpMiddleware(host as unknown as MiddlewareHost));
     const unit = makeUnit();

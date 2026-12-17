@@ -60,7 +60,6 @@
     "@deepseek-ai/dsh-agent": "catalog:",
     "@deepseek-ai/dsh-api-session-controller": "catalog:",
     "@deepseek-ai/dsh-client-locale": "catalog:",
-    "@deepseek-ai/dsh-client-store": "catalog:",
     "@deepseek-ai/dsh-client-ui-plugin-manager": "catalog:",
     "@deepseek-ai/dsh-client-ui-renderer": "catalog:",
     "@deepseek-ai/dsh-client-ui-session": "catalog:",
@@ -75,20 +74,19 @@
   },
   "peerDependencies": {
     "react": "^18.2.0",
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-host-webserver": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-agent": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-slots": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-api-session-controller": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-session": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-store": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-locale": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-settings": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "0.2.2-rc.5"
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-host-webserver": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-agent": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-system-prompt": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-api-session-controller": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-session": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": "0.3.0-rc.3"
   },
   "peerDependenciesMeta": {
     "react": {
@@ -119,9 +117,6 @@
       "optional": true
     },
     "@deepseek-ai/dsh-client-ui-session": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-client-store": {
       "optional": true
     },
     "@deepseek-ai/dsh-client-locale": {

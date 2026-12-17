@@ -92,7 +92,7 @@ export interface MiddlewareShapeSupport {
     agent?: unknown;
     callId: ToolExecutionInput["callId"];
     rootCallId?: ToolExecutionInput["rootCallId"];
-    parent?: ToolExecutionToken;
+    parent?: ToolExecutionInput["parent"];
   };
   trackMw(mw: McpMiddlewareType): McpMiddlewareType;
   seedRoot(root: string, entries: SeedCatalogMap): void;
@@ -123,7 +123,7 @@ function makeHostFactory(
 ) {
   const log = { emits: 0, saved: 0 };
   const tools = fakeToolsService(toolsScript);
-  support.poolToolsView = () => tools.schemas();
+  support.poolToolsView = () => tools.getAll();
   support.installPoolLifecycle();
   const host = {
     ctx: {
@@ -197,7 +197,7 @@ class MiddlewareShapeState implements MiddlewareShapeSupport {
       pipeline: { withTimeout },
       workspace: fakeIdTable(),
       config: { expandServerEnv },
-      tools: { schemas: () => this.poolToolsView() } as unknown as ToolsRegistryPort,
+      tools: { getAll: () => this.poolToolsView() } as unknown as ToolsRegistryPort,
       logs: fakeLogsPort() as unknown as LogsPort,
     });
     this.lifecycleInstalled = true;
@@ -233,7 +233,11 @@ class MiddlewareShapeState implements MiddlewareShapeSupport {
 
   identity(extra: Record<string, unknown> = {}) {
     const outer = { name: "ws_mcp_call" } as ToolDefinition;
-    const toolSet = {
+    const toolStep = {
+      agent: extra.agent,
+      declares(def: ToolDefinition) {
+        return def.name === outer.name;
+      },
       dispose() {},
       view() {
         return new Map([[outer.name, outer]]);
@@ -241,8 +245,8 @@ class MiddlewareShapeState implements MiddlewareShapeSupport {
     };
     return {
       callId: "call-1" as unknown as ToolExecutionInput["callId"],
-      parent: Symbol("outer-call") as ToolExecutionToken,
-      toolSet,
+      parent: { token: Symbol("outer-call") as ToolExecutionToken, host: undefined },
+      toolStep,
       ...extra,
     };
   }
@@ -372,9 +376,9 @@ function lookupNestedDefinition(
   input: ToolExecutionInput,
 ) {
   if (source === undefined) return { definition: undefined, rejected: undefined };
-  const definition = source.get?.(input.name, input.agent, input.toolSet);
+  const definition = source.get?.(input.name, input.agent, input.toolStep);
   if (definition === undefined) return { definition, rejected: undefined };
-  const rejected = source.reject?.(input.name, input.parent !== undefined);
+  const rejected = source.reject?.(input);
   return { definition, rejected };
 }
 
@@ -519,7 +523,7 @@ export function createForwardingFixture(support: MiddlewareShapeSupport) {
     const ctx = {
       tools: {
         register: host.ctx.tools.register,
-        schemas: () => host.ctx.tools.schemas(),
+        getAll: () => host.ctx.tools.getAll(),
       },
       on: (event: string, handler: GuardHandler) => {
         if (event === "tools/pre-execute") guard = handler;
@@ -538,16 +542,24 @@ export function createForwardingFixture(support: MiddlewareShapeSupport) {
       session: { header: { cwd: root } },
     } as unknown as NonNullable<ToolRunContext["agent"]>;
     const outerDefinition = call;
-    const toolSetState = { disposed: false, admittedAgent: agent };
-    const toolSet = {
+    const toolStepState = { disposed: false, admittedAgent: agent };
+    const toolStep = {
+      agent,
+      declares(def: ToolDefinition) {
+        return !toolStepState.disposed && def === outerDefinition;
+      },
       dispose() {
-        toolSetState.disposed = true;
+        toolStepState.disposed = true;
       },
       view(viewingScope: unknown) {
-        if (toolSetState.disposed || viewingScope !== toolSetState.admittedAgent) return new Map();
+        if (toolStepState.disposed || viewingScope !== toolStepState.admittedAgent)
+          return new Map();
         return new Map([[outerDefinition.name, outerDefinition]]);
       },
-    } as unknown as NonNullable<ToolRunContext["toolSet"]>;
+    } as unknown as NonNullable<ToolRunContext["toolStep"]> & {
+      dispose(): void;
+      view(scope: unknown): Map<string, ToolDefinition>;
+    };
     const deferredContexts: unknown[] = [];
     let concluded = 0;
     const runContext = {
@@ -558,7 +570,7 @@ export function createForwardingFixture(support: MiddlewareShapeSupport) {
       signal,
       token: TOKEN,
       agent,
-      toolSet,
+      toolStep,
       deferContext: (context: unknown) => deferredContexts.push(context),
       concludeTurn: () => {
         concluded += 1;
@@ -574,8 +586,8 @@ export function createForwardingFixture(support: MiddlewareShapeSupport) {
       pipeline,
       tools: host.ctx.tools,
       agent,
-      toolSet,
-      toolSetState,
+      toolStep,
+      toolStepState,
       deferredContexts,
       get concluded() {
         return concluded;

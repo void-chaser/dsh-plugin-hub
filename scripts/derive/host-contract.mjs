@@ -10,7 +10,7 @@ import { join, resolve } from "node:path";
 
 const args = process.argv.slice(2);
 const rootIdx = args.indexOf("--root");
-const ROOT = resolve(rootIdx >= 0 ? args[rootIdx + 1] : new URL("../..", import.meta.url).pathname);
+const ROOT = resolve(rootIdx >= 0 ? args[rootIdx + 1] : join(import.meta.dirname, "../.."));
 const SAMPLE_ONLY = args.includes("--sample");
 
 function read(p) {

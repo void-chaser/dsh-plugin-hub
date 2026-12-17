@@ -793,7 +793,7 @@ async function assembleEnabledRuntime(
   const disposeVisibility = startAgentVisibility({
     events: faces.events,
     isOwnedServerId: (id) => mw.ownsServerId(id),
-    registeredNames: () => faces.tools.schemas().map((schema) => schema.name),
+    registeredNames: () => faces.tools.getAll().map((schema) => schema.name),
     logger: faces.logger,
   });
 

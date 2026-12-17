@@ -92,7 +92,7 @@ beforeEach(() => {
     pipeline: { withTimeout: pipelineApi.withTimeout },
     workspace: fixtureWorkspaceIds,
     config: { expandServerEnv },
-    tools: { schemas: () => currentToolSchemas } as never,
+    tools: { getAll: () => currentToolSchemas } as never,
     logs: fakeLogsPort() as never,
   });
 });
@@ -282,6 +282,7 @@ async function makeConcurrencyFixture(
     tools: {
       register: (definition: ToolDefinition) => {
         defs.push(definition);
+        fakeCtxTools.register(definition);
         return () => {};
       },
     },
@@ -312,8 +313,12 @@ async function makeConcurrencyFixture(
   /** 以某会话身份执行 ws_mcp_call。 */
   async function call(as: ReturnType<typeof session>, server: string, tool: string) {
     const agent = { session: as.session };
-    const outer = { name: "ws_mcp_call" } as ToolDefinition;
-    const toolSet = {
+    const outer = def("ws_mcp_call");
+    const toolStep = {
+      agent,
+      declares(definition: unknown) {
+        return definition === outer;
+      },
       dispose() {},
       view(scope: unknown) {
         return scope === agent ? new Map([["ws_mcp_call", outer]]) : new Map();
@@ -327,7 +332,7 @@ async function makeConcurrencyFixture(
         rootCallId: "dynamic-root",
         token: Symbol("dynamic-outer"),
         agent,
-        toolSet,
+        toolStep,
         signal: new AbortController().signal,
       } as never,
     );

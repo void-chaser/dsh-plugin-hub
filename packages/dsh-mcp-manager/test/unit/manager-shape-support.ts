@@ -148,7 +148,7 @@ function installPoolLifecycle() {
     config: { expandServerEnv },
     tools: {
       // 委托到「当前 manager 的工具服务」：装载窗口的 hasTools 必须与用例看见的注册面同一份。
-      schemas: () => poolToolsView(),
+      getAll: () => poolToolsView(),
     } as unknown as ToolsRegistryPort,
     logs: fakeLogsPort() as unknown as LogsPort,
   });
@@ -248,7 +248,7 @@ function makeManager(dir: string, poolTools: FakeToolEntry[] = []) {
   manager.ctx.tools = tools as unknown as Context["tools"];
   log.registered = tools.registered;
   log.disposed = tools.disposed;
-  poolToolsView = () => tools.schemas();
+  poolToolsView = () => tools.getAll();
   installPoolLifecycle();
   return { manager: trackManager(manager), store, log };
 }

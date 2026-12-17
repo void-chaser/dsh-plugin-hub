@@ -67,7 +67,7 @@ function registerPoolForwardingCases() {
       "echo",
       {},
       undefined,
-      identity({ parent: token }),
+      identity({ parent: { token, host: undefined } }),
     );
     // 登记必须在派发**之前**（guard 读的同一份集合），否则自家转发的子调用会被判成模型直呼。
     expect(observed).toEqual([[token]]);
@@ -83,7 +83,13 @@ function registerPoolForwardingCases() {
     const mw = fixture.mw;
     const token = Symbol("outer-call");
     await expect(
-      mw.callTool(fullServerName(ROOT, "py"), "echo", {}, undefined, identity({ parent: token })),
+      mw.callTool(
+        fullServerName(ROOT, "py"),
+        "echo",
+        {},
+        undefined,
+        identity({ parent: { token, host: undefined } }),
+      ),
     ).rejects.toThrow(/调用失败/);
     expect(mw.forwarding.size).toBe(0);
   });
@@ -225,7 +231,7 @@ function registerPoolCatalogDiscoveryCases() {
       root: ROOT,
       serverName: "py",
       id: "id-py",
-      schemas: tools.schemas(),
+      schemas: tools.getAll(),
       cachePath: () => catalogHost.catalogCachePath(ROOT),
       redact: (error: unknown) => String(error),
       isRuntimeServer: () => false,
@@ -263,7 +269,7 @@ function registerPoolCatalogInvalidationCases() {
         root: ROOT,
         serverName: "py",
         id: "id-py",
-        schemas: tools.schemas(),
+        schemas: tools.getAll(),
         cachePath: () => catalogHost.catalogCachePath(ROOT),
         redact: (error: unknown) => String(error),
         isRuntimeServer: () => false,
@@ -311,7 +317,7 @@ function registerPoolCatalogInvalidationCases() {
       root: ROOT,
       serverName: "py",
       id: "id-py",
-      schemas: tools.schemas(),
+      schemas: tools.getAll(),
       cachePath: () => {
         throw new Error("path boom");
       },
@@ -360,7 +366,7 @@ function registerPoolDirtyDropCases() {
         root: ROOT,
         serverName,
         id,
-        schemas: tools.schemas(),
+        schemas: tools.getAll(),
         cachePath: () => catalogHost.catalogCachePath(ROOT),
         redact: (error: unknown) => String(error),
         isRuntimeServer: () => false,
@@ -403,7 +409,7 @@ function registerPoolRefreshCases() {
       root: ROOT,
       serverName: "py",
       id: "id-py",
-      schemas: tools.schemas(),
+      schemas: tools.getAll(),
       cachePath: () => catalogHost.catalogCachePath(ROOT),
       redact: (error: unknown) => String(error),
       isRuntimeServer: () => false,
@@ -447,7 +453,7 @@ function registerPoolRefreshCases() {
       root: ROOT,
       serverName: "py",
       id: "id-py",
-      schemas: tools.schemas(),
+      schemas: tools.getAll(),
       cachePath: () => catalogHost.catalogCachePath(ROOT),
       redact: (error: unknown) => String(error),
       isRuntimeServer: () => false,
@@ -488,7 +494,7 @@ function registerPoolRefreshCases() {
       root: ROOT,
       serverName: "py",
       id: "id-py",
-      schemas: tools.schemas(),
+      schemas: tools.getAll(),
       // 路径求值本身要抛：缓存路径 thunk 在 persistRoot 内才求值，等价复现连接层
       // host.catalogCachePath 在投影 try 之外求值的失败面。
       // 路径 thunk 本就不取参（调用即抛），此处按其签名调用。
@@ -513,6 +519,7 @@ function registerPoolRefreshCases() {
 const PY: ServerConfig = { name: "py", transport: "stdio", command: "python", enabled: true };
 function poolFixture(toolsScript: FakeToolsScript = {}) {
   const { host, tools } = makeHost(new Map([[ROOT, [PY]]]), toolsScript);
+  tools.register({ name: "ws_mcp_call" });
   tools.register({ name: "mcp__id-py__echo" });
   const mw = trackMw(new McpMiddleware(host as unknown as MiddlewareHost));
   const unit = makeUnit();
@@ -572,7 +579,11 @@ describe("#767 S1-4d：guard 判发起者", () => {
     const token = Symbol("forwarded") as unknown as ToolExecutionToken;
     mw.forwarding.add(token);
     const decision = await guards.get("tools/pre-execute")(
-      { name: "mcp__my__t", parent: token, agent: { session: { header: { cwd: "/proj" } } } },
+      {
+        name: "mcp__my__t",
+        parent: { token, host: undefined },
+        agent: { session: { header: { cwd: "/proj" } } },
+      },
       async () => ({ kind: "allow" }),
     );
     // 同一名字在计划外（下面那条用例）会被禁用表拒绝：能否放行完全取决于发起者身份。
@@ -605,14 +616,22 @@ describe("#767 S1-4d：guard 判发起者", () => {
     mw.forwarding.add(token);
     const guard = guards.get("tools/pre-execute");
     const inFlight = await guard(
-      { name: "mcp__my__t", parent: token, agent: { session: { header: { cwd: "/proj" } } } },
+      {
+        name: "mcp__my__t",
+        parent: { token, host: undefined },
+        agent: { session: { header: { cwd: "/proj" } } },
+      },
       async () => ({ kind: "allow" }),
     );
     expect(inFlight.kind).toBe("allow");
     // dispatch 的 finally 摘除 token 后，同一个 token 不应再有放行权。
     mw.forwarding.delete(token);
     const replayed = await guard(
-      { name: "mcp__my__t", parent: token, agent: { session: { header: { cwd: "/proj" } } } },
+      {
+        name: "mcp__my__t",
+        parent: { token, host: undefined },
+        agent: { session: { header: { cwd: "/proj" } } },
+      },
       async () => ({ kind: "allow" }),
     );
     expect(replayed.kind).toBe("deny");

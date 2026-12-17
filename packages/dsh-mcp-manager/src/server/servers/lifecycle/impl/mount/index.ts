@@ -221,5 +221,5 @@ export async function mountServer(input: MountServerInput): Promise<MountServerR
  */
 function hasRegisteredTools(tools: ToolsRegistryPort, id: string): boolean {
   const prefix = `mcp__${id}__`;
-  return tools.schemas().some((schema) => schema.name.startsWith(prefix));
+  return tools.getAll().some((schema) => schema.name.startsWith(prefix));
 }
