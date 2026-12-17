@@ -64,7 +64,7 @@ async function appliedService(homeDir: string) {
   };
   const ctx = {
     logger: { warn: () => {}, info: () => {}, error: () => {}, exporter: () => () => {} },
-    tools: { register: () => () => {}, schemas: () => schemas },
+    tools: { register: () => () => {}, getAll: () => schemas },
     webServer: { register: () => () => {} },
     systemPrompt: { section: () => () => {} },
     inject: () => () => {},
@@ -249,7 +249,7 @@ describe("组合根接线：装载生命周期域（#767 S1-4c）", () => {
           : undefined,
       tools: {
         register: () => () => {},
-        schemas: () =>
+        getAll: () =>
           mounts.length === 0
             ? []
             : [{ name: `mcp__${mounts[mounts.length - 1].config.serverName}__echo` }],

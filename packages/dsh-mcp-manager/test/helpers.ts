@@ -11,6 +11,7 @@ import { existsSync, mkdtempSync, realpathSync, rmSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Context } from "@deepseek-ai/cordis";
 import type {
+  ToolDefinition,
   ToolExecutionInput,
   ToolExecutionResult,
   ToolExecutionToken,
@@ -360,17 +361,19 @@ export function fakeToolsService(script: FakeToolsScript = {}) {
   const pipelineInputs: ToolExecutionInput[] = [];
   const pipelineSources: Array<ToolExecutionSource | undefined> = [];
 
-  function executable(name: string, scope?: unknown, toolSet?: ToolExecutionInput["toolSet"]) {
-    if (toolSet !== undefined) return toolSet.view(scope).get(name);
-    return (
+  function executable(name: string, scope?: unknown, toolStep?: ToolExecutionInput["toolStep"]) {
+    const found =
       registered.find(
         (definition): definition is FakeToolEntry =>
           typeof definition === "object" &&
           definition !== null &&
           "name" in definition &&
           definition.name === name,
-      ) ?? schemas.find((definition) => definition.name === name)
-    );
+      ) ?? schemas.find((definition) => definition.name === name);
+    return toolStep === undefined ||
+      (found && toolStep.agent === scope && toolStep.declares(found as ToolDefinition))
+      ? found
+      : undefined;
   }
 
   class ToolExecutionPipeline {
@@ -386,12 +389,9 @@ export function fakeToolsService(script: FakeToolsScript = {}) {
       // 全局注册表，否则受控私有依赖 fixture 会比真实 pipeline 更宽。
       const definition =
         this.source?.get === undefined
-          ? executable(input.name, input.agent, input.toolSet)
-          : this.source.get(input.name, input.agent, input.toolSet);
-      const rejected =
-        definition === undefined
-          ? undefined
-          : this.source?.reject?.(input.name, input.parent !== undefined);
+          ? executable(input.name, input.agent, input.toolStep)
+          : this.source.get(input.name, input.agent, input.toolStep);
+      const rejected = definition === undefined ? undefined : this.source?.reject?.(input);
       const exec = {
         ...input,
         rootCallId: input.rootCallId ?? input.callId,
@@ -456,19 +456,10 @@ export function fakeToolsService(script: FakeToolsScript = {}) {
       registered.push(def);
       return () => disposed.push(def?.name);
     },
-    schemas() {
+    getAll() {
       return schemas;
     },
-    get(name: string) {
-      return registered.find(
-        (definition): definition is FakeToolEntry =>
-          typeof definition === "object" &&
-          definition !== null &&
-          "name" in definition &&
-          definition.name === name,
-      );
-    },
-    executable,
+    get: executable,
     async execute(input: unknown) {
       return await execute(input);
     },

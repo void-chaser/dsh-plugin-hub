@@ -21,7 +21,7 @@
  * #767 S1-4d：连接栈换成官方 @deepseek-ai/dsh-mcp-client。本类不再自建 transport / client，
  * 也不再自己排重连与防双进程探测——装载、拆卸与六态投影一律经 runtimePorts 的 lifecycle 端口
  * 交还 servers/lifecycle 的账本（官方 serverName 在应用根上活体预留，同 id 未释放就重挂当场抛）。
- * 目录仍按 `ctx.tools.schemas()` 里 `mcp__<id>__` 前缀投影（裁定 W/K）；远端执行经
+ * 目录仍按 `ctx.tools.getAll()` 里 `mcp__<id>__` 前缀投影（裁定 W/K）；远端执行经
  * servers/dispatch 从宿主 loader 取得公开 `ToolExecutionPipeline`，并保留完整
  * `ToolRunContext` identity。
  *
@@ -591,9 +591,9 @@ export class McpMiddleware {
    */
   private registeredSchemas(): SchemaView {
     const tools = this.host.ctx.tools;
-    if (tools === undefined || typeof tools.schemas !== "function") return [];
+    if (tools === undefined || typeof tools.getAll !== "function") return [];
     try {
-      const schemas = tools.schemas();
+      const schemas = tools.getAll();
       return Array.isArray(schemas) ? schemas : [];
     } catch {
       return [];
@@ -664,8 +664,8 @@ export class McpMiddleware {
       agent?: unknown;
       callId: ToolExecutionInput["callId"];
       rootCallId?: ToolExecutionInput["rootCallId"];
-      parent?: ToolExecutionToken;
-      toolSet?: ToolRunContext["toolSet"];
+      parent?: ToolExecutionInput["parent"];
+      toolStep?: ToolRunContext["toolStep"];
       deferContext?: ToolRunContext["deferContext"];
       concludeTurn?: ToolRunContext["concludeTurn"];
       onModelContent?: (content: NestedModelContent) => void;
@@ -683,9 +683,9 @@ export class McpMiddleware {
     const execute = (input: ToolExecutionInput) =>
       dispatch.executeNestedTool(this.host.ctx, input, {
         ...identity,
-        isParentActive: () => parent !== undefined && this.forwarding.has(parent),
+        isParentActive: () => parent !== undefined && this.forwarding.has(parent.token),
       });
-    if (parent !== undefined) this.forwarding.add(parent);
+    if (parent !== undefined) this.forwarding.add(parent.token);
     try {
       return await dispatch.executeMcpCall({
         fullName,
@@ -696,7 +696,7 @@ export class McpMiddleware {
         callId: identity.callId,
         ...(identity.rootCallId === undefined ? {} : { rootCallId: identity.rootCallId }),
         ...(parent === undefined ? {} : { parent }),
-        toolSet: identity.toolSet,
+        toolStep: identity.toolStep,
         forwarding: this.forwarding,
         registeredNameFor,
         execute,
@@ -715,7 +715,7 @@ export class McpMiddleware {
       });
     } finally {
       // finally 是硬要求（RECON 反例 1）：漏了这一步，残留 token 就是一处永久放行位。
-      if (parent !== undefined) this.forwarding.delete(parent);
+      if (parent !== undefined) this.forwarding.delete(parent.token);
     }
   }
 

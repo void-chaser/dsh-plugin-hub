@@ -809,9 +809,9 @@ export class McpManager {
    */
   private registeredSchemas(): SchemaView {
     const tools = this.ctx?.tools;
-    if (tools === undefined || typeof tools.schemas !== "function") return [];
+    if (tools === undefined || typeof tools.getAll !== "function") return [];
     try {
-      const schemas = tools.schemas();
+      const schemas = tools.getAll();
       return Array.isArray(schemas) ? schemas : [];
     } catch {
       return [];

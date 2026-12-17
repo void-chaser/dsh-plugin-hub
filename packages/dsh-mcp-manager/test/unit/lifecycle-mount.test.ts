@@ -94,7 +94,7 @@ function fakeTools(entries: FakeSchema[] = []) {
     get schemaCalls() {
       return calls;
     },
-    schemas() {
+    getAll() {
       calls += 1;
       return entries;
     },

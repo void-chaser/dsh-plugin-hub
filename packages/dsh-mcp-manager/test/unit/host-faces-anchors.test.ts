@@ -65,7 +65,7 @@ function fakeHostCtx(services: { llm?: unknown; agents?: unknown }): HostCtxArg 
   return {
     logger: { warn: () => {}, exporter: () => () => {} },
     webServer: { register: () => () => {} },
-    tools: { register: () => () => {}, schemas: () => [] },
+    tools: { register: () => () => {}, getAll: () => [] },
     on: () => () => {},
     systemPrompt: { section: () => {} },
     provide: () => () => {},

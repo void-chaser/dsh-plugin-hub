@@ -94,13 +94,13 @@ describe("#767 S1-3b：目录归属与载入不变式", () => {
     unit.connections.set("py", remoteEntry(py, "id-py"));
     tools.entries = [{ name: "mcp__id-py__echo" }];
     expect(
-      catalogDirectory.hasRegisteredTools(tools.schemas(), "id-py"),
+      catalogDirectory.hasRegisteredTools(tools.getAll(), "id-py"),
       "前置：目录读口认该前缀",
     ).toBe(true);
     expect(mw.statusOf(DOMAIN_ROOT, "py")).toBe("connected");
     tools.entries = [{ name: "mcp__id-other__echo" }];
     expect(
-      catalogDirectory.hasRegisteredTools(tools.schemas(), "id-py"),
+      catalogDirectory.hasRegisteredTools(tools.getAll(), "id-py"),
       "前置：换 id 后读口不再认",
     ).toBe(false);
     expect(mw.statusOf(DOMAIN_ROOT, "py")).toBe("reconnecting");

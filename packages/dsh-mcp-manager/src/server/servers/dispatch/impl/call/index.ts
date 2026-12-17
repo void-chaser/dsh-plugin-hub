@@ -4,7 +4,7 @@
  *
  * 远端分支的 0.2.2-rc.1 路径：经 `ctx.loader.import` 取得宿主公开的 nested
  * `ToolExecutionPipeline`，以精确注册名与受控 source 合成子调用，并保留真实
- * agent / toolSet / rootCallId / parent / signal。官方结果的 `value` 继续喂既有投影；
+ * agent / toolStep / rootCallId / parent / signal。官方结果的 `value` 继续喂既有投影；
  * nested definition 已物化的图片内容优先复用，缺少物化信号时才回落到 A+ 诊断准入。
  *
  * 为什么全部入参显式化：原实现依赖 McpMiddleware 的 this（units / disabledTools /
@@ -88,11 +88,11 @@ async function loadToolPipeline(ctx: Context): Promise<ToolPipelineModule> {
 }
 
 type NestedSourceScope = Parameters<NonNullable<ToolExecutionSource["get"]>>[1];
-type NestedSourceToolSet = Parameters<NonNullable<ToolExecutionSource["get"]>>[2];
+type NestedSourceToolStep = Parameters<NonNullable<ToolExecutionSource["get"]>>[2];
 
 interface ExactNestedToolSource extends ToolExecutionSource {
   /** prepare 与 dispatch 之间重新核对 live admission 和注册定义 identity。 */
-  current(scope: NestedSourceScope, toolSet: NestedSourceToolSet): boolean;
+  current(scope: NestedSourceScope, toolStep: NestedSourceToolStep): boolean;
   /** 本次精确 definition 是否通过官方 `projectContent` 物化过模型面内容。 */
   projectedContent(result: ToolExecutionResult): NestedModelContent | undefined;
 }
@@ -113,8 +113,8 @@ function hasStoredModelImage(content: ToolExecutionResult["content"]): boolean {
 
 /**
  * 模型可见面与本步 admission 属于外层复合工具；`mcp__*` 是本插件隐藏并控制的私有依赖。
- * 因此先用调用者的 agent/toolSet 证明 `ws_mcp_call` 本身仍 admitted，再只解析本次路由已经
- * 验证过的精确登记名。内层不使用外层 toolSet，否则本包自己的 visibility deny 会令正常网关
+ * 因此先用调用者的 agent/toolStep 证明 `ws_mcp_call` 本身仍 admitted，再只解析本次路由已经
+ * 验证过的精确登记名。内层不使用外层 toolStep，否则本包自己的 visibility deny 会令正常网关
  * 调用全部变成 UNKNOWN_TOOL；同时也不接受通配符、任意 `mcp__*` 或任意全局工具 fallback。
  */
 function exactNestedToolSource(
@@ -125,37 +125,35 @@ function exactNestedToolSource(
   let lookedUp = false;
   let expectedDefinition: ToolDefinition | undefined;
   let projectsContent = false;
-  const outerAdmitted = (scope: NestedSourceScope, toolSet: NestedSourceToolSet): boolean => {
-    const outer =
-      toolSet === undefined
-        ? tools.executable("ws_mcp_call", scope)
-        : tools.executable("ws_mcp_call", scope, toolSet);
-    return outer !== undefined;
-  };
-  const current = (scope: NestedSourceScope, toolSet: NestedSourceToolSet): boolean => {
-    if (!isParentActive() || !outerAdmitted(scope, toolSet)) return false;
+  const outerAdmitted = (scope: NestedSourceScope, toolStep: NestedSourceToolStep): boolean => {
+    const outer = tools.get("ws_mcp_call", scope);
     return (
-      lookedUp &&
-      expectedDefinition !== undefined &&
-      tools.executable(expectedName) === expectedDefinition
+      outer !== undefined &&
+      (toolStep === undefined || (toolStep.agent === scope && toolStep.declares(outer)))
+    );
+  };
+  const current = (scope: NestedSourceScope, toolStep: NestedSourceToolStep): boolean => {
+    if (!isParentActive() || !outerAdmitted(scope, toolStep)) return false;
+    return (
+      lookedUp && expectedDefinition !== undefined && tools.get(expectedName) === expectedDefinition
     );
   };
   return {
-    get(name, scope, toolSet) {
-      if (name !== expectedName || !isParentActive() || !outerAdmitted(scope, toolSet))
+    get(name, scope, toolStep) {
+      if (name !== expectedName || !isParentActive() || !outerAdmitted(scope, toolStep))
         return undefined;
       if (!lookedUp) {
         lookedUp = true;
-        expectedDefinition = tools.executable(expectedName);
+        expectedDefinition = tools.get(expectedName);
         projectsContent = typeof expectedDefinition?.projectContent === "function";
       }
-      return tools.executable(expectedName) === expectedDefinition ? expectedDefinition : undefined;
+      return tools.get(expectedName) === expectedDefinition ? expectedDefinition : undefined;
     },
-    reject(name, nested) {
+    reject({ name, parent }) {
       if (name !== expectedName) {
         return new Error(`nested MCP execution rejected unexpected tool ${JSON.stringify(name)}`);
       }
-      if (!nested || !isParentActive()) {
+      if (!parent || !isParentActive()) {
         return new Error(
           `nested MCP execution ${JSON.stringify(name)} requires an active enclosing execution token`,
         );
@@ -226,7 +224,7 @@ export async function executeNestedTool(
   const outcome =
     prepared.kind !== "dispatch"
       ? prepared
-      : source.current(prepared.exec.agent, prepared.exec.toolSet)
+      : source.current(prepared.exec.agent, prepared.exec.toolStep)
         ? await executionPipeline.dispatch(prepared.exec)
         : {
             kind: "final-result" as const,
@@ -289,7 +287,7 @@ export function remoteExecutionInput(
     name: input.registeredNameFor(id, tool),
     arguments: typeof args === "object" && args !== null ? args : {},
     ...(input.agent === undefined ? {} : { agent: input.agent }),
-    ...(input.toolSet === undefined ? {} : { toolSet: input.toolSet }),
+    ...(input.toolStep === undefined ? {} : { toolStep: input.toolStep }),
     ...(input.parent === undefined ? {} : { parent: input.parent }),
     // 宿主 executor 无条件读 signal.aborted（实测 §2.9-6：给 undefined 当场 TypeError），
     // 而调用方不保证带 signal——没有就现造一个。

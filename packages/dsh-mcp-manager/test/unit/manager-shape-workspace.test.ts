@@ -182,7 +182,7 @@ describe("#770 B2：symlink 双拼写收敛到同一项目根", () => {
     await symlinkFixture(async ({ realCwd, linkCwd }) => {
       installPoolLifecycle();
       const tools = fakeToolsService({});
-      setPoolToolsView(() => tools.schemas());
+      setPoolToolsView(() => tools.getAll());
       const host = {
         ctx: { tools },
         logger: { info: () => {}, warn: () => {}, error: () => {} },

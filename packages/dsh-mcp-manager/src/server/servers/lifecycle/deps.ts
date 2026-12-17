@@ -42,7 +42,7 @@ export type ConfigPort = Pick<typeof configApi, "expandServerEnv">;
 export type WorkspacePort = Pick<ServerIdTable, "idFor">;
 
 /** 宿主工具注册表的查询面：只取 `schemas`，注册仍归 loader 挂上的官方实例自己做。 */
-export type ToolsRegistryPort = Pick<ToolsPort, "schemas">;
+export type ToolsRegistryPort = Pick<ToolsPort, "getAll">;
 
 /**
  * 装配入参：本域依赖的全部外部。键集与组合根 `installLifecycle` 的实参字面量由

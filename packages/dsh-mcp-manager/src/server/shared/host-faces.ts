@@ -107,7 +107,7 @@ export type RegisterPort = Pick<Context["webServer"], "register">;
  * rc.3 起另有内部状态句柄，但目录与可见面仍以工具注册面为正向证据。两样都是活能力
  * （每次调用现读宿主注册表），不是装配期快照——注册表会随服务器连接与断开变化。
  */
-export type ToolsPort = Pick<Context["tools"], "register" | "schemas">;
+export type ToolsPort = Pick<Context["tools"], "register" | "getAll">;
 
 /** 宿主提示词组装口（`ctx.systemPrompt`）：只取分节一样。 */
 export type PromptPort = Pick<Context["systemPrompt"], "section">;

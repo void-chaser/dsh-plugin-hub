@@ -129,7 +129,7 @@ function makeHostServices() {
         tools.push(definition.name);
         return () => {};
       },
-      schemas() {
+      getAll() {
         schemaCalls += 1;
         return toolSchemas;
       },
@@ -231,10 +231,10 @@ describe("组合根：宿主上下文只到组合根", () => {
 
     // 返回宿主那一份对象本身（不复制成快照）：六态投影要在服务器掉线后立刻看到注册面变化，
     // 复制出的快照会让已断开的服务器永远显示 connected。
-    expect(faces.tools.schemas()).toBe(host.toolSchemas);
+    expect(faces.tools.getAll()).toBe(host.toolSchemas);
     expect(host.schemaCalls).toBe(1);
     host.toolSchemas.push({ name: "mcp__late__pong", description: "", parameters: {} });
-    expect(faces.tools.schemas().map((schema) => schema.name)).toEqual([
+    expect(faces.tools.getAll().map((schema) => schema.name)).toEqual([
       "mcp__itest__seed",
       "mcp__late__pong",
     ]);
@@ -284,7 +284,7 @@ describe("组合根：宿主上下文只到组合根", () => {
     const fakeCtx = {
       logger: { warn: () => {}, exporter: () => () => {} },
       webServer: { register: () => () => {} },
-      tools: { register: () => () => {}, schemas: () => [] },
+      tools: { register: () => () => {}, getAll: () => [] },
       on: (_event: string, listener: never) => {
         captured = listener as never;
         return () => {};

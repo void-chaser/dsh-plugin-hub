@@ -56,7 +56,7 @@ export function registeredTools(
         definitions.push(definition);
         return () => {};
       },
-      schemas: () => host.ctx.tools.schemas(),
+      getAll: () => host.ctx.tools.getAll(),
     },
     on: () => () => {},
   };
