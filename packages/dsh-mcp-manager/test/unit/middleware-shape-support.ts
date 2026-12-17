@@ -92,7 +92,7 @@ export interface MiddlewareShapeSupport {
     agent?: unknown;
     callId: ToolExecutionInput["callId"];
     rootCallId?: ToolExecutionInput["rootCallId"];
-    parent?: ToolExecutionToken;
+    parent?: ToolExecutionInput["parent"];
   };
   trackMw(mw: McpMiddlewareType): McpMiddlewareType;
   seedRoot(root: string, entries: SeedCatalogMap): void;

@@ -53,7 +53,7 @@ built-in skill and becomes available to all sessions in the profile (check with
   directory, not via npm);
 - **One-shot script** `skills/dsh-verify-isolated/scripts/verify-isolated.mjs`
   (Node implementation; the driver needs Node >=22, while the target DSH `0.3.0-rc.3`
-  runtime requires Node >=24.9): validate the dsh entry on PATH and require version
+  runtime requires Node ^24.22.3 || >=26.13.1): validate the dsh entry on PATH and require version
   `0.3.0-rc.3` → create temp DSH_HOME → **preset the first-run popup
   skip** (writes the internal-testing notice version into the isolated
   `settings.yaml`, see below) → create profile (explicit
@@ -151,7 +151,7 @@ Once the skill is loaded, follow its checklist; you can also call the package's 
 script directly. The script's resource base directory relative to the skill (the
 `Base directory for this skill:` absolute path injected when the skill loads) is always
 `scripts/verify-isolated.mjs` (the driver needs Node >=22, while the target DSH
-`0.3.0-rc.3` runtime requires Node >=24.9). It adapts to the
+`0.3.0-rc.3` runtime requires Node ^24.22.3 || >=26.13.1). It adapts to the
 install shape (npm copy / `link:` dev mode / in-repo browsing); see SKILL.md §2.
 
 This package supports only dsh `0.3.0-rc.3` and is incompatible with every other runtime.

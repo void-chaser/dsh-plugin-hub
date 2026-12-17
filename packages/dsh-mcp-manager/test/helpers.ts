@@ -371,7 +371,7 @@ export function fakeToolsService(script: FakeToolsScript = {}) {
           definition.name === name,
       ) ?? schemas.find((definition) => definition.name === name);
     return toolStep === undefined ||
-      (found && toolStep.agent === scope && toolStep.declares(found as ToolDefinition))
+      (found && toolStep.agent === scope && toolStep.declares(found as unknown as ToolDefinition))
       ? found
       : undefined;
   }
@@ -452,7 +452,7 @@ export function fakeToolsService(script: FakeToolsScript = {}) {
     set entries(next) {
       schemas = next;
     },
-    register(def: FakeToolEntry) {
+    register(def: FakeToolEntry | ToolDefinition) {
       registered.push(def);
       return () => disposed.push(def?.name);
     },

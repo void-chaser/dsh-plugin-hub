@@ -42,7 +42,7 @@ dsh plugin --profile web add @wingsky-1/dsh-verify-isolated
 - **最小启动依赖**：profile bundles 含 `@deepseek-ai/dsh-base` +
   `@deepseek-ai/dsh-web-app`（内置 bundle 按名从 dsh 安装目录解析，不走 npm）；
 - **一键脚本** `skills/dsh-verify-isolated/scripts/verify-isolated.mjs`（Node 实现；驱动自身依赖
-  Node ≥22，但目标 DSH `0.3.0-rc.3` 的运行前提是 Node `>=24.9`）：校验 PATH 中的 dsh
+  Node ≥22，但目标 DSH `0.3.0-rc.3` 的运行前提是 Node `^24.22.3 || >=26.13.1`）：校验 PATH 中的 dsh
   入口并确认版本为 `0.3.0-rc.3` → 建临时 DSH_HOME → **预置首启弹窗
   跳过**（写隔离 `settings.yaml` 的内测声明版本，见下）→ 建 profile
   （`plugin list` 显式初始化）→ 注入 web-app bundle → 构建并 link 本地插件
@@ -114,7 +114,7 @@ lib/index.js                      # 宿主门禁出口（name + 空 apply）
 skill 加载后按清单执行；也可直接调包内一键脚本。脚本相对 skill 的资源基础目录
 （加载 skill 时注入的 `Base directory for this skill:` 绝对路径）恒为
 `scripts/verify-isolated.mjs`（驱动本身需 Node ≥22；目标 DSH `0.3.0-rc.3` 运行要求
-Node `>=24.9`），安装形态自适应
+Node `^24.22.3 || >=26.13.1`），安装形态自适应
 （npm 副本 / `link:` 开发态 / 仓库内浏览均可用），详见 SKILL.md §2。
 
 本包只支持 dsh `0.3.0-rc.3`，不兼容其它 runtime。dsh 入口从 PATH 解析；
