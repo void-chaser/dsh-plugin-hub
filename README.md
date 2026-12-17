@@ -1,8 +1,7 @@
 # dsh-plugin-hub
 
-[![npm](https://img.shields.io/npm/v/@wingsky-1/dsh-plugins-all)](https://www.npmjs.com/package/@wingsky-1/dsh-plugins-all)
-[![CI](https://github.com/wingsky-1/dsh-plugin-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/wingsky-1/dsh-plugin-hub/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/wingsky-1/dsh-plugin-hub)](LICENSE)
+[![CI](https://github.com/void-chaser/dsh-plugin-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/void-chaser/dsh-plugin-hub/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/void-chaser/dsh-plugin-hub)](LICENSE)
 
 <p align="center">
   <img src=".github/assets/banner.png" alt="DSH Plugin Hub">
@@ -10,13 +9,13 @@
 
 **简体中文** | [English](README.en.md)
 
-## 维护状态：有限维护
+## 项目起源与维护
 
-我目前已暂时停止使用 DeepSeek Harness，本项目转入有限维护阶段。后续优先评估用户反馈的可复现缺陷，尤其是安全、数据完整性与核心功能问题；上游 rc 版本适配按实际需求、改动成本和个人精力评估，不保证逐版跟进，也不承诺固定的响应、修复或发布时间。
+本项目源自 [wingsky-1/dsh-plugin-hub](https://github.com/wingsky-1/dsh-plugin-hub)。原作者 [wingsky-1](https://github.com/wingsky-1) 设计了最初的插件架构并实现了核心功能。2026 年 12 月，原项目[转入有限维护](https://github.com/wingsky-1/dsh-plugin-hub/issues/1121)。经与原作者沟通，[void-chaser](https://github.com/void-chaser) 开始独立维护和开发本项目，继续改进插件兼容性、稳定性和功能。我们保留完整的 Git 历史及[原始版权声明](LICENSE)，感谢原作者和所有贡献者。
 
-新功能、全面重构与 1.0.0 重写计划暂时搁置。仓库与已发布包继续保留，欢迎社区修复、fork 或讨论接手维护；PR 按精力评审，不保证及时合并。兼容范围以本 README 和对应发布说明为准，不承诺 alpha 兼容。
+[反馈问题](https://github.com/void-chaser/dsh-plugin-hub/issues) · [上游问题索引](docs/upstream-issues.md)
 
-完整说明与交接讨论见[维护状态公告](https://github.com/wingsky-1/dsh-plugin-hub/issues/1121)。
+> 首个独立版本以 **DSH 0.3.0-rc.3** 为目标，[兼容性验证进行中](https://github.com/void-chaser/dsh-plugin-hub/issues/1)。下方安装示例仍指向适配 DSH 0.2.2-rc.5 的上游发布包。
 
 DSH（DeepSeek Harness）Web GUI 插件集，npm 分发：一键装全家桶，或按需单装。
 

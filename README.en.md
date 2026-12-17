@@ -1,8 +1,7 @@
 # dsh-plugin-hub
 
-[![npm](https://img.shields.io/npm/v/@wingsky-1/dsh-plugins-all)](https://www.npmjs.com/package/@wingsky-1/dsh-plugins-all)
-[![CI](https://github.com/wingsky-1/dsh-plugin-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/wingsky-1/dsh-plugin-hub/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/wingsky-1/dsh-plugin-hub)](LICENSE)
+[![CI](https://github.com/void-chaser/dsh-plugin-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/void-chaser/dsh-plugin-hub/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/void-chaser/dsh-plugin-hub)](LICENSE)
 
 <p align="center">
   <img src=".github/assets/banner.png" alt="DSH Plugin Hub">
@@ -10,13 +9,13 @@
 
 [简体中文](README.md) | **English**
 
-## Maintenance status: limited maintenance
+## Project origins and maintenance
 
-I have temporarily stopped using DeepSeek Harness, and this project is entering limited maintenance. Maintenance will prioritize evaluating reproducible user-reported bugs, especially security, data integrity and core functionality issues. Support for newer upstream rc releases will be considered based on actual demand, the scope of changes and available time; there is no commitment to support every release or to a fixed response, fix or release schedule.
+[wingsky-1](https://github.com/wingsky-1) created [DSH Plugin Hub](https://github.com/wingsky-1/dsh-plugin-hub) and built its original plugin architecture and features. In December 2026, after the [upstream maintenance announcement](https://github.com/wingsky-1/dsh-plugin-hub/issues/1121) and a discussion with the creator, [void-chaser](https://github.com/void-chaser) began maintaining this project independently. We retain the Git history and [original copyright notice](LICENSE). Thank you to the creator and everyone who contributed.
 
-New features, major refactoring and the 1.0.0 rewrite plan are on hold. The repository and published packages remain available. Community fixes, forks and maintenance handover proposals are welcome; PRs will be reviewed as time permits, without a guarantee of prompt merging. Compatibility is defined by this README and the corresponding release notes; alpha compatibility is not promised.
+[Report an issue](https://github.com/void-chaser/dsh-plugin-hub/issues) · [Upstream issue index](docs/upstream-issues.md)
 
-See the [maintenance announcement](https://github.com/wingsky-1/dsh-plugin-hub/issues/1121) for the full statement and handover discussion.
+> The first independent release targets **DSH 0.3.0-rc.3**. [Validation is in progress](https://github.com/void-chaser/dsh-plugin-hub/issues/1). The installation examples below refer to upstream packages for DSH 0.2.2-rc.5.
 
 A collection of plugins for the **DSH (DeepSeek Harness)** web GUI, distributed via npm:
 install them all at once as a single bundle, or pick individual plugins as needed.

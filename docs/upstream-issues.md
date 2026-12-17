@@ -1,0 +1,505 @@
+# 上游问题索引 / Upstream issue index
+
+2026-12-17 · [wingsky-1/dsh-plugin-hub](https://github.com/wingsky-1/dsh-plugin-hub/issues) · 492 issues, excluding pull requests.
+
+快照仅记录当日状态。点击编号查看原报告与讨论。新任务只跟踪仍需验证的部分，其余提案和维护公告留作参考。
+
+This snapshot links to the original reports and discussions. Local tasks cover selected checks for the first release. Other proposals and announcements remain here for reference.
+
+## 开放 / Open (15)
+
+- [1219](https://github.com/wingsky-1/dsh-plugin-hub/issues/1219) refactor(client): 拆分 dsh-notifier 设置保存流程（草稿/并发/409/超时） · [Hub 3](https://github.com/void-chaser/dsh-plugin-hub/issues/3)
+- [1218](https://github.com/wingsky-1/dsh-plugin-hub/issues/1218) \[feature\] \[dsh-notifier\] 请求评估适配 DSH 0.3.0-rc.2 · [Hub 1](https://github.com/void-chaser/dsh-plugin-hub/issues/1)
+- [1210](https://github.com/wingsky-1/dsh-plugin-hub/issues/1210) \[bug\]\[dsh-notifier\] 首连不带 ?since 时回放全部 200 条历史通知：刷新/切回页面即刷屏 · [Hub 2](https://github.com/void-chaser/dsh-plugin-hub/issues/2)
+- [1174](https://github.com/wingsky-1/dsh-plugin-hub/issues/1174) chore(lint): 分步收拢 ESLint 形状规则与存量基线（\#1117 E4）
+- [1143](https://github.com/wingsky-1/dsh-plugin-hub/issues/1143) fix(dsh-notifier): 明确 SSE 重启后的 since 重放缺口与恢复策略 · [Hub 2](https://github.com/void-chaser/dsh-plugin-hub/issues/2)
+- [1121](https://github.com/wingsky-1/dsh-plugin-hub/issues/1121) 维护状态公告：项目转入有限维护
+- [1117](https://github.com/wingsky-1/dsh-plugin-hub/issues/1117) 产品代码缺陷四项：lost-update / 投递 deadline / SSE 重放 / ESLint 形状规则 · [Hub 2](https://github.com/void-chaser/dsh-plugin-hub/issues/2) · [Hub 3](https://github.com/void-chaser/dsh-plugin-hub/issues/3)
+- [1115](https://github.com/wingsky-1/dsh-plugin-hub/issues/1115) CI 基建瘦身：两个无阻塞子项（export-surface step 合并 / 变异段聚类）
+- [1114](https://github.com/wingsky-1/dsh-plugin-hub/issues/1114) shared/ 原地 emit 导致干净检出的工作副本不可能全绿 · [Hub 5](https://github.com/void-chaser/dsh-plugin-hub/issues/5)
+- [1015](https://github.com/wingsky-1/dsh-plugin-hub/issues/1015) \[feature\] \[meta\] 引入 headless UI primitives 与 DSH UI 薄层，渐进统一插件前端交互
+- [1014](https://github.com/wingsky-1/dsh-plugin-hub/issues/1014) chore(meta): dsh-mcp-manager 安全边界、目录一致性与依赖契约收敛 · [Hub 4](https://github.com/void-chaser/dsh-plugin-hub/issues/4)
+- [875](https://github.com/wingsky-1/dsh-plugin-hub/issues/875) chore(ci): CI 基建职责重整与全仓零豁免整体计划
+- [789](https://github.com/wingsky-1/dsh-plugin-hub/issues/789) feat(dsh-notifier): 浏览器端 sound:true 自播化（推迟跟踪，待批 2 落地后重开）
+- [775](https://github.com/wingsky-1/dsh-plugin-hub/issues/775) chore(mutation): 各包变异覆盖率提升到 80%（0.2.6）
+- [769](https://github.com/wingsky-1/dsh-plugin-hub/issues/769) refactor(client): 客户端半区结构重构（0.2.5）
+
+## 已关闭 / Closed (477)
+
+- [1215](https://github.com/wingsky-1/dsh-plugin-hub/issues/1215) chore(ci): 停用夜间调度 observe.yml schedule（保留 dispatch，方案A）
+- [1214](https://github.com/wingsky-1/dsh-plugin-hub/issues/1214) chore(observe): 夜间质量报告 2026-11-27
+- [1213](https://github.com/wingsky-1/dsh-plugin-hub/issues/1213) chore(observe): 夜间质量报告 2026-11-26
+- [1212](https://github.com/wingsky-1/dsh-plugin-hub/issues/1212) chore(observe): 夜间质量报告 2026-11-25
+- [1211](https://github.com/wingsky-1/dsh-plugin-hub/issues/1211) chore(observe): 夜间质量报告 2026-11-24
+- [1209](https://github.com/wingsky-1/dsh-plugin-hub/issues/1209) chore(observe): 夜间质量报告 2026-11-23
+- [1208](https://github.com/wingsky-1/dsh-plugin-hub/issues/1208) chore(observe): 夜间质量报告 2026-11-22
+- [1207](https://github.com/wingsky-1/dsh-plugin-hub/issues/1207) chore(observe): 夜间质量报告 2026-11-21
+- [1206](https://github.com/wingsky-1/dsh-plugin-hub/issues/1206) chore(observe): 夜间质量报告 2026-11-20
+- [1205](https://github.com/wingsky-1/dsh-plugin-hub/issues/1205) chore(observe): 夜间质量报告 2026-11-19
+- [1203](https://github.com/wingsky-1/dsh-plugin-hub/issues/1203) chore(observe): 夜间质量报告 2026-11-18
+- [1202](https://github.com/wingsky-1/dsh-plugin-hub/issues/1202) chore(upgrade): 适配 DSH 0.2.2-rc.5 并纳入 v0.2.13
+- [1200](https://github.com/wingsky-1/dsh-plugin-hub/issues/1200) test(dsh-notifier): 未装配状态机守卫覆盖不足与表述修正（\#1197遗留）
+- [1199](https://github.com/wingsky-1/dsh-plugin-hub/issues/1199) chore(observe): 夜间质量报告 2026-11-17
+- [1196](https://github.com/wingsky-1/dsh-plugin-hub/issues/1196) dsh-mcp-manager: provide("mcpManager") 非幂等，装载期被二次 apply 时整条插件激活失败（0.2.10/0.2.11 均复现）
+- [1195](https://github.com/wingsky-1/dsh-plugin-hub/issues/1195) \[bug\] dsh-mcp-manager：非对话页 MCP 胶囊与窗口关闭按钮重叠（body 回退位置未避让 windowControlsOverlay 按钮带）
+- [1194](https://github.com/wingsky-1/dsh-plugin-hub/issues/1194) chore(observe): 夜间质量报告 2026-11-06
+- [1192](https://github.com/wingsky-1/dsh-plugin-hub/issues/1192) \[dsh-tools 0.2.2-rc.1\] batch execute drops parent and swallows cause; MCP plugins fail
+- [1188](https://github.com/wingsky-1/dsh-plugin-hub/issues/1188) \[bug\] dsh-mcp-manager：reconcile 在会话追加窗口内写工具可见面，restrict 全部被宿主拒绝（session append cannot reenter）
+- [1187](https://github.com/wingsky-1/dsh-plugin-hub/issues/1187) 显式「连接」缺少结算超时：ensureConnected 被在途首连拖住时 UI 跟着挂住
+- [1171](https://github.com/wingsky-1/dsh-plugin-hub/issues/1171) chore(observe): 夜间质量报告 2026-10-21
+- [1168](https://github.com/wingsky-1/dsh-plugin-hub/issues/1168) fix(dsh-mcp-manager): 新 root 首次触达时 ws\_mcp\_list/search/detail 可能读到空目录
+- [1165](https://github.com/wingsky-1/dsh-plugin-hub/issues/1165) chore(observe): 夜间质量报告 2026-10-21
+- [1164](https://github.com/wingsky-1/dsh-plugin-hub/issues/1164) tech-debt(host-contract): 宿主服务 API 面无类型锚与存在性门禁——settings.get 被删除 27 天未被发现
+- [1163](https://github.com/wingsky-1/dsh-plugin-hub/issues/1163) fix(dsh-provider-usage): 凭据 seam 依赖已删除的 settings.get——DeepSeek 余额自 0.1.7-rc.1 起恒 no-api-key 并展示陈旧值
+- [1159](https://github.com/wingsky-1/dsh-plugin-hub/issues/1159) \[公告\] dsh-lan-proxy 将于下一个 rc 适配版本退役
+- [1147](https://github.com/wingsky-1/dsh-plugin-hub/issues/1147) test(dsh-decision-gateway): 独立插件适配 0.2.1-rc.2 运行时与工作目录契约
+- [1146](https://github.com/wingsky-1/dsh-plugin-hub/issues/1146) chore(dev-env): 提供符合仓库规则的隔离 worktree 与 RC2 验证执行环境
+- [1145](https://github.com/wingsky-1/dsh-plugin-hub/issues/1145) docs(compat): 完成 RC2 适配发布说明、迁移与回滚验收
+- [1144](https://github.com/wingsky-1/dsh-plugin-hub/issues/1144) chore(dsh-lan-proxy): 界定原生 Web HTTPS/gzip 与 LAN 代理去重范围
+- [1142](https://github.com/wingsky-1/dsh-plugin-hub/issues/1142) fix(dsh-provider-usage): 消除报告调度 lastRun 并发 lost-update
+- [1141](https://github.com/wingsky-1/dsh-plugin-hub/issues/1141) refactor(dsh-worktree-sidebar): 退役已发布过渡插件并迁移到官方 Worktrees
+- [1140](https://github.com/wingsky-1/dsh-plugin-hub/issues/1140) test(compat): 覆盖 RC2 插件 HMR、Session V4 与多端隔离回归
+- [1139](https://github.com/wingsky-1/dsh-plugin-hub/issues/1139) chore(compat): 对齐 0.2.1-rc.2 catalog、peers 与聚合包安装契约
+- [1138](https://github.com/wingsky-1/dsh-plugin-hub/issues/1138) fix(dsh-notifier): Node 20+ 草稿 Webhook IP 钉定请求兼容
+- [1137](https://github.com/wingsky-1/dsh-plugin-hub/issues/1137) fix(dsh-mcp-manager): 适配动态 workingDirectory 的 MCP 项目根路由
+- [1136](https://github.com/wingsky-1/dsh-plugin-hub/issues/1136) chore(compat): 建立 DSH 0.2.1-rc.2 插件消费面与编译产物兼容矩阵
+- [1135](https://github.com/wingsky-1/dsh-plugin-hub/issues/1135) DSH 0.2.1-rc.2 兼容适配与功能去重（Meta）
+- [1134](https://github.com/wingsky-1/dsh-plugin-hub/issues/1134) \[suggestion\] webhook 的 token 字段缺少「只填裸 token」契约提示（另附草稿测试恒定失败的独立缺陷）
+- [1133](https://github.com/wingsky-1/dsh-plugin-hub/issues/1133) chore(observe): 夜间质量报告 2026-10-12
+- [1128](https://github.com/wingsky-1/dsh-plugin-hub/issues/1128) chore(release): 准备 v0.2.9 有限维护与缺陷修复版本
+- [1125](https://github.com/wingsky-1/dsh-plugin-hub/issues/1125) \[Bug\] Windows 上保存 mcp.json 高频报 EPERM: operation not permitted (rename)，插件无重试
+- [1120](https://github.com/wingsky-1/dsh-plugin-hub/issues/1120) \[bug\] \[dsh-mcp-manager\] 多用户 Web 下前台恢复会强制重建项目级 MCP
+- [1119](https://github.com/wingsky-1/dsh-plugin-hub/issues/1119) chore(observe): 夜间质量报告 2026-10-10
+- [1118](https://github.com/wingsky-1/dsh-plugin-hub/issues/1118) 流程改进：新增/删除测试文件后的登记清单（PR \#1113 连续踩两次）
+- [1116](https://github.com/wingsky-1/dsh-plugin-hub/issues/1116) 变异阈值从固定地板改为基线锚定（需两项裁决）
+- [1112](https://github.com/wingsky-1/dsh-plugin-hub/issues/1112) chore(observe): 夜间质量报告 2026-10-09
+- [1111](https://github.com/wingsky-1/dsh-plugin-hub/issues/1111) chore(observe): 夜间质量报告 2026-10-08
+- [1110](https://github.com/wingsky-1/dsh-plugin-hub/issues/1110) feat: AntV Infographic 内联渲染插件（方案 C · DOM 观察 · 锚定 DSH 0.2.0-rc.2）
+- [1108](https://github.com/wingsky-1/dsh-plugin-hub/issues/1108) chore(observe): 夜间质量报告 2026-10-08
+- [1107](https://github.com/wingsky-1/dsh-plugin-hub/issues/1107) chore(observe): 夜间质量报告 2026-10-07
+- [1106](https://github.com/wingsky-1/dsh-plugin-hub/issues/1106) \[feature\] dsh-notifier：宿主侧通知文案（6 个内置 kind、时长与工具名）支持语言切换
+- [1105](https://github.com/wingsky-1/dsh-plugin-hub/issues/1105) chore(observe): 夜间质量报告 2026-10-06
+- [1104](https://github.com/wingsky-1/dsh-plugin-hub/issues/1104) chore(health): 周度健康报告 2026-10-05
+- [1103](https://github.com/wingsky-1/dsh-plugin-hub/issues/1103) chore(observe): 夜间质量报告 2026-10-04
+- [1102](https://github.com/wingsky-1/dsh-plugin-hub/issues/1102) \[bug\] dsh-notifier 的 ntfy preset 将 JSON 整体作为正文投递，默认 &lt;topic&gt; 未被替换
+- [1101](https://github.com/wingsky-1/dsh-plugin-hub/issues/1101) chore(observe): 夜间质量报告 2026-10-03
+- [1100](https://github.com/wingsky-1/dsh-plugin-hub/issues/1100) chore(observe): 夜间质量报告 2026-10-02
+- [1099](https://github.com/wingsky-1/dsh-plugin-hub/issues/1099) 用户视角可用性反馈：win32 提示音与弹窗的多处独立缺陷叠加，按文档配置仍难以达到预期
+- [1098](https://github.com/wingsky-1/dsh-plugin-hub/issues/1098) chore(observe): 夜间质量报告 2026-09-30
+- [1094](https://github.com/wingsky-1/dsh-plugin-hub/issues/1094) \[feature\] ui字体颜色与背景一致的问题
+- [1091](https://github.com/wingsky-1/dsh-plugin-hub/issues/1091) fix(mcp-manager): reconcileServers 用例的等待条件弱于断言，存在竞态
+- [1082](https://github.com/wingsky-1/dsh-plugin-hub/issues/1082) chore(observe): 夜间质量报告 2026-09-29
+- [1081](https://github.com/wingsky-1/dsh-plugin-hub/issues/1081) \[bug\] dsh-notifier 的 \@deepseek-ai/dsh\* peerDependencies 用精确版本，宿主每次发版即被拒绝启动（与 \#443 定下的区间策略不一致）
+- [1078](https://github.com/wingsky-1/dsh-plugin-hub/issues/1078) 判据「保护自己不被改」的已知上限之外的三处，以及  阈值无单调守卫
+- [1077](https://github.com/wingsky-1/dsh-plugin-hub/issues/1077) 门禁代码里复制了事实源已有的常量/路径，改一侧不会红
+- [1076](https://github.com/wingsky-1/dsh-plugin-hub/issues/1076) 门禁的「归属清单」只有正向判据，反向无门禁：改了归属没人知道
+- [1074](https://github.com/wingsky-1/dsh-plugin-hub/issues/1074) 9 条豁免的 exitCriteria 把「登记变异面」写成并列条件，而它应是收口的最后一步（次序丢失）
+- [1073](https://github.com/wingsky-1/dsh-plugin-hub/issues/1073) shared/settings-namespace 变异缺口：97 Survived（其中 33 条等价变异体）/ 10 No coverage（防御性回落）
+- [1072](https://github.com/wingsky-1/dsh-plugin-hub/issues/1072) chore(observe): 夜间质量报告 2026-09-29
+- [1070](https://github.com/wingsky-1/dsh-plugin-hub/issues/1070) ci.yml coverage job 无 build 时判红：子进程模块解析缺 shared 的 tsc 原地 emit（\#1068 同根因）
+- [1067](https://github.com/wingsky-1/dsh-plugin-hub/issues/1067) chore(observe): 夜间质量报告 2026-09-28
+- [1064](https://github.com/wingsky-1/dsh-plugin-hub/issues/1064) shared/test 4 个文件在 pnpm test 里从未被收集——vitest include 恒带 packages/\*/ 前缀
+- [1060](https://github.com/wingsky-1/dsh-plugin-hub/issues/1060) chore(observe): 夜间质量报告 2026-09-27
+- [1058](https://github.com/wingsky-1/dsh-plugin-hub/issues/1058) P0 门禁：provider-usage 启动校准「静默不动作」在 CI 两次复现——根因未证实，已提可观测性修复提案
+- [1040](https://github.com/wingsky-1/dsh-plugin-hub/issues/1040) chore(observe): 夜间质量报告 2026-09-26
+- [1028](https://github.com/wingsky-1/dsh-plugin-hub/issues/1028) 项目级会话绑定失效：面板读取已移除的 snapshot.current，visibilitychange 时以 cwd:"" 清除绑定 → 侧边栏空白 + 导入报 no active project session
+- [1027](https://github.com/wingsky-1/dsh-plugin-hub/issues/1027) chore(dsh-provider-usage): calibratedDomain 的 ±1 兜底分支恒不可达（pad 下限保证轴宽 ≥ 0.01）
+- [1022](https://github.com/wingsky-1/dsh-plugin-hub/issues/1022) \[dsh-mcp-manager\] 0.2.5 在 dsh 0.1.7-rc.2 下每轮运行失败,请发布含 v4 source 修复(356af004)的新版
+- [1019](https://github.com/wingsky-1/dsh-plugin-hub/issues/1019) chore(observe): 夜间质量报告 2026-09-24
+- [1016](https://github.com/wingsky-1/dsh-plugin-hub/issues/1016) fix(dsh-notifier): 统一收口配置、存储、生命周期与客户端真实性缺口
+- [1013](https://github.com/wingsky-1/dsh-plugin-hub/issues/1013) \[tech-debt\]\[dsh-lan-proxy\] 评估 httpxy 传输替换与 selfsigned v5 升级（Node 24）
+- [1011](https://github.com/wingsky-1/dsh-plugin-hub/issues/1011) chore(upgrade): 跟进 dsh 0.1.7-rc.1（冻结计划 v1.1）
+- [1010](https://github.com/wingsky-1/dsh-plugin-hub/issues/1010) \[dsh-provider-usage\] 推理型模型 reasoning-only 空正文致日报无限失败：细分错误+有界降级重试
+- [1009](https://github.com/wingsky-1/dsh-plugin-hub/issues/1009) chore(observe): 夜间质量报告 2026-09-23
+- [999](https://github.com/wingsky-1/dsh-plugin-hub/issues/999) chore(scripts): P3-e/E4 test面+typecheck接线（\#776 第4批）
+- [998](https://github.com/wingsky-1/dsh-plugin-hub/issues/998) chore(scripts): P3-e/E3 build面类型检查入面（\#776 第3批）
+- [997](https://github.com/wingsky-1/dsh-plugin-hub/issues/997) chore(scripts): P3-e/E2 lib面类型检查入面（\#776 第2批）
+- [996](https://github.com/wingsky-1/dsh-plugin-hub/issues/996) chore(scripts): P3-e/E1 gate面类型检查入面（\#776 第1批）
+- [991](https://github.com/wingsky-1/dsh-plugin-hub/issues/991) chore(observe): 夜间质量报告 2026-09-23
+- [988](https://github.com/wingsky-1/dsh-plugin-hub/issues/988) chore(observe): 夜间质量报告 2026-09-22
+- [975](https://github.com/wingsky-1/dsh-plugin-hub/issues/975) \[flake\] \#156/\#120 warmup B 级窗口重叠断言第三次被 CI 调度毛刺误杀
+- [970](https://github.com/wingsky-1/dsh-plugin-hub/issues/970) \[feature\] \[dsh-provider-usage\] 适配器多 provider 复用与按绑定隔离（方案 v0.3 + 分期计划，单 issue 任务跟踪）
+- [965](https://github.com/wingsky-1/dsh-plugin-hub/issues/965) chore(i18n): 客户端语言绑定形态三份同构待收敛（源自 PR \#963 评审）
+- [962](https://github.com/wingsky-1/dsh-plugin-hub/issues/962) chore(ci): 单片变异在增量变更时限时 10 分钟
+- [959](https://github.com/wingsky-1/dsh-plugin-hub/issues/959) chore(observe): 夜间质量报告 2026-09-21
+- [952](https://github.com/wingsky-1/dsh-plugin-hub/issues/952) chore(security): 接入 HOL plugin-scanner CI（常驻扫描 + critical 拦线）
+- [951](https://github.com/wingsky-1/dsh-plugin-hub/issues/951) Add dsh-plugin-hub to awesome-ai-plugins?
+- [950](https://github.com/wingsky-1/dsh-plugin-hub/issues/950) chore(test): hotreload-probe 调用链与 DST 跨越用例待查（\#768 测试质量评审 P4）
+- [948](https://github.com/wingsky-1/dsh-plugin-hub/issues/948) chore(health): 周度健康报告 2026-09-21
+- [947](https://github.com/wingsky-1/dsh-plugin-hub/issues/947) fix(dsh-mcp-manager): 管理面板关闭后未摘除 aria-modal，致移动端手势永久失灵
+- [945](https://github.com/wingsky-1/dsh-plugin-hub/issues/945) fix(dsh-provider-usage): DeepSeek 错峰峰谷判定补中国法定节假日全天谷（含节假日表定期更新）
+- [943](https://github.com/wingsky-1/dsh-plugin-hub/issues/943) \[feature\] \[dsh-jev-decide\] Jev 决策插件 MVP（单 tool+预设库+双轨密钥）
+- [941](https://github.com/wingsky-1/dsh-plugin-hub/issues/941) chore(observe): 夜间质量报告 2026-09-20
+- [940](https://github.com/wingsky-1/dsh-plugin-hub/issues/940) feat(dsh-provider-usage): 用量统计与报告配置 UI 目标态（Liquid Glass + 热力图/环图 + 配置独立收缩）
+- [936](https://github.com/wingsky-1/dsh-plugin-hub/issues/936) \[feature\] \[dsh-notifier\] 免打扰支持配置多段时间
+- [935](https://github.com/wingsky-1/dsh-plugin-hub/issues/935) \[feature\] 可以配置工具调用的超时时间
+- [934](https://github.com/wingsky-1/dsh-plugin-hub/issues/934) 行为评审：store多错聚合语义（allSettled首错改归约类型）
+- [933](https://github.com/wingsky-1/dsh-plugin-hub/issues/933) chore(observe): 夜间质量报告 2026-09-19
+- [930](https://github.com/wingsky-1/dsh-plugin-hub/issues/930) feat(lan-proxy): 一键生成本地 CA + 无 CA 不下发
+- [929](https://github.com/wingsky-1/dsh-plugin-hub/issues/929) flake归因：schedule composition-root dispose后轮询停止在并行门禁下偶发红
+- [925](https://github.com/wingsky-1/dsh-plugin-hub/issues/925) chore(follow-up): dsh-mcp-manager args 明文下发缺口（\#770-R1）
+- [922](https://github.com/wingsky-1/dsh-plugin-hub/issues/922) fix(dsh-mcp-manager): MCP连接翻转期mcp\_\_工具声明泄漏进系统提示词（仅 PTC 模式）
+- [917](https://github.com/wingsky-1/dsh-plugin-hub/issues/917) chore(observe): 夜间质量报告 2026-09-19
+- [912](https://github.com/wingsky-1/dsh-plugin-hub/issues/912) fix(dsh-notifier): 测试用草稿/system状态回显/常驻未保存三症状归拢修复
+- [911](https://github.com/wingsky-1/dsh-plugin-hub/issues/911) \[feature\] dsh-lan-proxy 设置页下发 iOS CA 证书
+- [905](https://github.com/wingsky-1/dsh-plugin-hub/issues/905) \[feature\] \[meta\] WikiSkill pilot 范围与 scorer 选型
+- [901](https://github.com/wingsky-1/dsh-plugin-hub/issues/901) chore(observe): 夜间质量报告 2026-09-18
+- [896](https://github.com/wingsky-1/dsh-plugin-hub/issues/896) CRG 外部试用：两周验证 + 到期裁决（P0 PR \#895）
+- [885](https://github.com/wingsky-1/dsh-plugin-hub/issues/885) chore(observe): 夜间质量报告 2026-09-18
+- [882](https://github.com/wingsky-1/dsh-plugin-hub/issues/882) chore(observe): 夜间质量报告 2026-09-17
+- [870](https://github.com/wingsky-1/dsh-plugin-hub/issues/870) chore(observe): 夜间质量报告 2026-09-16
+- [857](https://github.com/wingsky-1/dsh-plugin-hub/issues/857) 局域网页面下所有依赖 Host 设置的界面失效（设置页 / 模型设置 / 第三方插件），可用一行 \_\_DSH\_TRANSPORT\_\_.ownsHost 修复
+- [856](https://github.com/wingsky-1/dsh-plugin-hub/issues/856) \[bug\] dsh-lan-proxy 0.2.4: 局域网页面下依赖 Host 设置的界面全部失效（设置页/模型设置/第三方插件状态）——可注入 \_\_DSH\_TRANSPORT\_\_.ownsHost 修复
+- [849](https://github.com/wingsky-1/dsh-plugin-hub/issues/849) chore(scripts): 死代码清理——bundle-host 的 copyAdapterModules 读取已不存在的 &lt;pkg&gt;/src/adapters
+- [847](https://github.com/wingsky-1/dsh-plugin-hub/issues/847) chore(dsh-worktree-sidebar): 合入 \#819 后的遗留与发布前清单
+- [846](https://github.com/wingsky-1/dsh-plugin-hub/issues/846) chore(observe): 夜间质量报告 2026-09-15
+- [845](https://github.com/wingsky-1/dsh-plugin-hub/issues/845) chore(gate): 接线断言的收尾项——workflow 级 defaults 对称性 / timeout-minutes 与 services 的边界写明（\#841 复核遗留）
+- [843](https://github.com/wingsky-1/dsh-plugin-hub/issues/843) chore(gate): 门禁与基建体检遗留项（第二轮 · 基于 df68b9b）
+- [840](https://github.com/wingsky-1/dsh-plugin-hub/issues/840) chore(dsh-web-file-preview): 退役提案——0.1.6 起官方已接管提及点击，仅剩卡片菜单显式入口（请评审方案）
+- [837](https://github.com/wingsky-1/dsh-plugin-hub/issues/837) chore(gate): 变异排除面跨包清查（26 处 src/types.ts 占位）+ 逐份 conf 的「命中≥1 文件」腐烂判据 + defaultSegmentExcludes 退役
+- [836](https://github.com/wingsky-1/dsh-plugin-hub/issues/836) chore(gate): 变异排除面的 26 处 src/types.ts 占位清查 + 「命中≥1 文件」腐烂判据（预览包已清 1 处）
+- [835](https://github.com/wingsky-1/dsh-plugin-hub/issues/835) chore(observe): 夜间质量报告 2026-09-14
+- [831](https://github.com/wingsky-1/dsh-plugin-hub/issues/831) chore(gate): export-surface 基线 95.8% 的声明块不参与比对——会无声腐烂，--snapshot 丧失最小性
+- [826](https://github.com/wingsky-1/dsh-plugin-hub/issues/826) refactor(dsh-lan-proxy): 目录结构重排与引用链收敛（0.2.5）
+- [821](https://github.com/wingsky-1/dsh-plugin-hub/issues/821) chore(health): 周度健康报告 2026-09-14
+- [807](https://github.com/wingsky-1/dsh-plugin-hub/issues/807) chore(gate): 本地 gate:pr 档位语义二选一——保持全仓（现状）还是改回按命中包切片
+- [803](https://github.com/wingsky-1/dsh-plugin-hub/issues/803) chore(mutation): concurrency 16 档补做 §4.3 三项核对（total / timeout-error / score）
+- [802](https://github.com/wingsky-1/dsh-plugin-hub/issues/802) chore(contract): 登记插件集依赖的宿主契约面——补 inject 覆盖不到的事件/slot/路由盲区
+- [798](https://github.com/wingsky-1/dsh-plugin-hub/issues/798) chore(observe): 夜间质量报告 2026-09-13
+- [792](https://github.com/wingsky-1/dsh-plugin-hub/issues/792) 仓库约定：共享代码落点三档（端内 / 跨端 / 跨包）与引用链四层
+- [788](https://github.com/wingsky-1/dsh-plugin-hub/issues/788) chore(dsh-notifier): PR \#781 评审遗留项汇总
+- [785](https://github.com/wingsky-1/dsh-plugin-hub/issues/785) refactor(dsh-notifier): 发声选型定稿 v2——darwin/win32 保持现状 + 能力可见性（请评审方案）
+- [784](https://github.com/wingsky-1/dsh-plugin-hub/issues/784) fix(dsh-notifier): 能力自检面缺失——/health 轻量化 + /diagnostics 完整探测 + 探测端口接缝（含 verify-dir-imports 门禁约束）
+- [783](https://github.com/wingsky-1/dsh-plugin-hub/issues/783) fix(dsh-notifier): Linux 发声回退链过窄——headless 宿主恒静音且硬依赖发行版声音主题
+- [782](https://github.com/wingsky-1/dsh-plugin-hub/issues/782) fix(dsh-notifier): system 出口「无人可执行」与「执行过但失败」都报 ok——规则拆分 + 结构化 reason + 用户可见落点
+- [780](https://github.com/wingsky-1/dsh-plugin-hub/issues/780) chore(observe): 夜间质量报告 2026-09-13
+- [779](https://github.com/wingsky-1/dsh-plugin-hub/issues/779) fix(dsh-notifier): 0.2.4 升级漏迁宿主 settings 里的存量配置（describe 只列已注册命名空间）
+- [776](https://github.com/wingsky-1/dsh-plugin-hub/issues/776) chore(scripts): scripts/ 类型检查面缺失——754 条真实类型错误被 67 个 \@ts-nocheck 整文件关闭
+- [774](https://github.com/wingsky-1/dsh-plugin-hub/issues/774) chore(gate): 5 个包的 configSurfaces 声明补齐（config-matrix 声明驱动收口）
+- [773](https://github.com/wingsky-1/dsh-plugin-hub/issues/773) chore(meta): 0.2.5 技术债清理排期（mcp / usage / 客户端重构 + 门禁基建收口）
+- [772](https://github.com/wingsky-1/dsh-plugin-hub/issues/772) chore(meta): 跨包评审遗留归拢（脚本/门禁与 notifier 测试面，来源 \#643）
+- [771](https://github.com/wingsky-1/dsh-plugin-hub/issues/771) chore(meta): dsh-provider-usage 遗留问题归拢（来源 \#763 / \#656 / \#643）
+- [770](https://github.com/wingsky-1/dsh-plugin-hub/issues/770) chore(meta): dsh-mcp-manager 遗留缺陷与观察项归拢（来源 \#745 / \#325）
+- [768](https://github.com/wingsky-1/dsh-plugin-hub/issues/768) refactor(dsh-provider-usage): 架构重构（0.2.5）
+- [767](https://github.com/wingsky-1/dsh-plugin-hub/issues/767) refactor(dsh-mcp-manager): 架构重构（0.2.5）
+- [766](https://github.com/wingsky-1/dsh-plugin-hub/issues/766) test(dsh-notifier): e2e 多平台覆盖——Windows toast.ps1 / macOS osascript 待 CI 矩阵
+- [765](https://github.com/wingsky-1/dsh-plugin-hub/issues/765) chore(gate): 门禁豁免与临时项的到期台账（reviewBy 统一跟踪）
+- [764](https://github.com/wingsky-1/dsh-plugin-hub/issues/764) fix(lint): 类型感知规则暴露的 9 处异步正确性问题（floating/misused promise、await-thenable）
+- [763](https://github.com/wingsky-1/dsh-plugin-hub/issues/763) flaky: dsh-provider-usage 的 \#654 集成用例随机打掉 12 个变异段（33 段中 36%）
+- [762](https://github.com/wingsky-1/dsh-plugin-hub/issues/762) chore(lint): 全仓 Prettier 格式化与存量 lint 违规清理（渐进落地收尾）
+- [761](https://github.com/wingsky-1/dsh-plugin-hub/issues/761) \[bug\] Desktop 宿主下 connection.rpc.handle 必抛 cannot get property "webServer" without inject，宿主半无法加载（idle-archive 0.1.14）
+- [751](https://github.com/wingsky-1/dsh-plugin-hub/issues/751) fix(gate): 重做 pack-check 切片口径修复——新增测试在增量口径确定性假红（PR \#749 评审遗留）
+- [750](https://github.com/wingsky-1/dsh-plugin-hub/issues/750) \[feature\] \[meta\] dsh-notifier 功能优化与能力补齐跟踪（重构计划外置项）
+- [745](https://github.com/wingsky-1/dsh-plugin-hub/issues/745) \[meta\] dsh-mcp-manager 行为缺陷汇总（14 项）——架构重构完成后分诊
+- [744](https://github.com/wingsky-1/dsh-plugin-hub/issues/744) refactor(dsh-mcp-manager): 架构可维护性重构——目标架构与分阶段实施计划（不改功能，请评审方案）
+- [743](https://github.com/wingsky-1/dsh-plugin-hub/issues/743) chore(test): \#722 收尾清理——helpers 死导出、gauntlet crap 注释漂移、CRAP diff 接入记录
+- [742](https://github.com/wingsky-1/dsh-plugin-hub/issues/742) \[feature\] \[meta\] PR 门禁变异强制执行与触发面收窄（全量侧移交 \#718 / 拆段移交 \#720）
+- [741](https://github.com/wingsky-1/dsh-plugin-hub/issues/741) \[feature\] \[meta\] 客户端源码覆盖率缺口——落地 happy-dom project 并移除 coverage 排除
+- [738](https://github.com/wingsky-1/dsh-plugin-hub/issues/738) refactor(dsh-mcp-manager): 目标架构定稿（v4）——横切收敛/契约加固/信任边界（请评审方案）
+- [733](https://github.com/wingsky-1/dsh-plugin-hub/issues/733) refactor(dsh-notifier): 目标架构定稿（v3）——架构宪法/分层定位/能力补齐/开闭收敛（请评审方案）
+- [732](https://github.com/wingsky-1/dsh-plugin-hub/issues/732) chore(lint): 复杂度门禁阈值逐步收紧——从基线最大值到目标 10/15（\#722 阶段五跟踪）
+- [723](https://github.com/wingsky-1/dsh-plugin-hub/issues/723) \[bug\] dsh-mcp-manager: mcp-catalog 注入消息导致历史会话升级 dsh 后无法加载
+- [722](https://github.com/wingsky-1/dsh-plugin-hub/issues/722) chore(test): 测试基建整体重构——vitest 承载测试与覆盖率，结构化替代脚本式断言
+- [720](https://github.com/wingsky-1/dsh-plugin-hub/issues/720) chore(ci): 变异测试单段耗时约 20 分钟成为夜间关键路径（长尾风险与静态拆段预案）
+- [718](https://github.com/wingsky-1/dsh-plugin-hub/issues/718) chore(ci): observe 定时班次可靠性——触发延迟/丢弃与取消无留痕（含基线陈旧风险）
+- [713](https://github.com/wingsky-1/dsh-plugin-hub/issues/713) chore(test): \#690 S2 遗留——变异面登记漂移与测试分层收敛（S2b 跟踪）
+- [710](https://github.com/wingsky-1/dsh-plugin-hub/issues/710) chore(gate): PR \#709 评审遗留项汇总（\#690 S0 门禁尺子）
+- [707](https://github.com/wingsky-1/dsh-plugin-hub/issues/707) chore(meta): notifier 整改依赖的仓库级治理项（6 项）
+- [706](https://github.com/wingsky-1/dsh-plugin-hub/issues/706) chore(meta): 跨包共享机制演进——core 包评估（shared/ 升级候选）
+- [705](https://github.com/wingsky-1/dsh-plugin-hub/issues/705) refactor(dsh-notifier): 架构分层与测试治理跟踪（\#690 后续 B 轨）
+- [698](https://github.com/wingsky-1/dsh-plugin-hub/issues/698) refactor(dsh-web-file-preview): 重定位为微型转发器——对话内文件外开转换为官方侧栏预览（请评审方案）
+- [695](https://github.com/wingsky-1/dsh-plugin-hub/issues/695) chore(release): 插件集适配 dsh 0.1.5-rc.1（catalog 跃迁 + provider-usage 事件迁移 + mcp-manager prompt 分节修正）
+- [693](https://github.com/wingsky-1/dsh-plugin-hub/issues/693) docs(meta): AGENTS.md 信息架构重构 + agent 规则文档链接面门禁
+- [691](https://github.com/wingsky-1/dsh-plugin-hub/issues/691) chore(retire): 归档废弃 dsh-codegraph 与 dsh-mem0（登记 retired + 移除包与全仓引用）
+- [690](https://github.com/wingsky-1/dsh-plugin-hub/issues/690) refactor(meta): 三插件模块依赖面（deps.ts）与依赖可视化整体整改——意图图 + 值环治理 + ESLint 左移
+- [684](https://github.com/wingsky-1/dsh-plugin-hub/issues/684) refactor(dsh-provider-usage): 接口收敛——测试白盒化 + lib 最小面 + 门禁固化（\#670 续篇）
+- [683](https://github.com/wingsky-1/dsh-plugin-hub/issues/683) chore(observe): 夜间质量报告 2026-09-09
+- [681](https://github.com/wingsky-1/dsh-plugin-hub/issues/681) dsh-provider-usage 分层重构遗留跟踪（\#670 收尾后）
+- [670](https://github.com/wingsky-1/dsh-plugin-hub/issues/670) 重构 dsh-provider-usage 分层架构（契约基线 v4 实施：阶段零→收尾）
+- [669](https://github.com/wingsky-1/dsh-plugin-hub/issues/669) refactor(dsh-notifier): 目标架构分阶段 TDD 重构——结构定稿/行为变更清单/迁移门禁（请评审方案）
+- [665](https://github.com/wingsky-1/dsh-plugin-hub/issues/665) \[版本计划\] 插件功能重构，可维护性加强
+- [664](https://github.com/wingsky-1/dsh-plugin-hub/issues/664) refactor(dsh-mcp-manager): 分阶段 TDD 重构——需求规格/Bug 清单/架构分层/迁移门禁（阶段0三件套就绪，请评审方案）
+- [662](https://github.com/wingsky-1/dsh-plugin-hub/issues/662) \[feature\] 用量统计按小时归档：报告时段维度（byHour/peakHour）与提示词叙事
+- [661](https://github.com/wingsky-1/dsh-plugin-hub/issues/661) chore(observe): 夜间质量报告 2026-09-08
+- [656](https://github.com/wingsky-1/dsh-plugin-hub/issues/656) perf(dsh-provider-usage): trend flush 空转扫描 O(当日 pending)——增量计数替代全量遍历
+- [655](https://github.com/wingsky-1/dsh-plugin-hub/issues/655) fix(dsh-provider-usage): onUsageChunk 缺 done 保护——同一 fold 键重复定稿记账
+- [654](https://github.com/wingsky-1/dsh-plugin-hub/issues/654) fix(dsh-provider-usage): trend 压实安全序丢行——await 窗口内到达的过去日行被 dropPending 连带删除
+- [652](https://github.com/wingsky-1/dsh-plugin-hub/issues/652) chore(observe): 夜间质量报告 2026-09-07
+- [644](https://github.com/wingsky-1/dsh-plugin-hub/issues/644) fix(dsh-mem0): 存储路径不感知 DSH\_HOME，隔离验证触达生产数据目录
+- [643](https://github.com/wingsky-1/dsh-plugin-hub/issues/643) chore: B1 批次 PR 评审遗留项汇总（\#634-\#639）
+- [641](https://github.com/wingsky-1/dsh-plugin-hub/issues/641) \[feature\] 分离系统通知声音和弹窗
+- [640](https://github.com/wingsky-1/dsh-plugin-hub/issues/640) \[bug\] linux系统通知无声音
+- [633](https://github.com/wingsky-1/dsh-plugin-hub/issues/633) \[feature\] 用量统计按工作目录（项目）区分：数据链路 + UI/UX + 报告提示词
+- [632](https://github.com/wingsky-1/dsh-plugin-hub/issues/632) chore(health): 周度健康报告 2026-09-07
+- [630](https://github.com/wingsky-1/dsh-plugin-hub/issues/630) feat(dsh-web-file-preview): 白名单外文件嗅探兜底漏斗 + Godot 后缀支持
+- [629](https://github.com/wingsky-1/dsh-plugin-hub/issues/629) chore(dsh-provider-usage): PR \#627 评审遗留项汇总
+- [626](https://github.com/wingsky-1/dsh-plugin-hub/issues/626) \[bug\] 报告列表同窗口重复记录：点击展开时全部展开且内容相同（手动生成不幂等 + 行 id 仅 period:key）
+- [625](https://github.com/wingsky-1/dsh-plugin-hub/issues/625) \[bug\] 手动「立即生成」报告：前端 10s fetch 超时提示失败，后端实际生成成功（同步长请求 vs 固定超时）
+- [624](https://github.com/wingsky-1/dsh-plugin-hub/issues/624) \[bug\] 用量日报/周报同为 06:00 触发时只生成周报：daily 候选键语义变更（\#600）未迁移 lastRun 幂等键
+- [623](https://github.com/wingsky-1/dsh-plugin-hub/issues/623) chore(observe): 夜间质量报告 2026-09-06
+- [621](https://github.com/wingsky-1/dsh-plugin-hub/issues/621) fix: Windows 平台兼容与环境隔离治理——产品缺陷、测试夹具与门禁基建三类（附全量清单）
+- [618](https://github.com/wingsky-1/dsh-plugin-hub/issues/618) \[meta\] v0.2.3 发版准备：release notes（v0.2.2 后 40 commits）
+- [616](https://github.com/wingsky-1/dsh-plugin-hub/issues/616) \[bug\] dsh-mcp-manager: 浮窗连接/断开全局 MCP 导致项目级 MCP 显示并实际断开（切目录自愈）
+- [614](https://github.com/wingsky-1/dsh-plugin-hub/issues/614) \[bug\] 初始化webhook-auth: bearer类型时，校验必定失败
+- [612](https://github.com/wingsky-1/dsh-plugin-hub/issues/612) fix(dsh-mem0): 服务未就绪根因修复（inject 缺 llm 声明）与记忆中心体验重构
+- [607](https://github.com/wingsky-1/dsh-plugin-hub/issues/607) docs: 沉淀工业级变异测试全链路优化与落地指南
+- [602](https://github.com/wingsky-1/dsh-plugin-hub/issues/602) fix(dsh-mem0): 修复路由注册签名缺陷与前端异常诊断静默
+- [600](https://github.com/wingsky-1/dsh-plugin-hub/issues/600) fix(provider-usage): 用量报告统一按已闭环上一周期统计并升级提示词语义块
+- [598](https://github.com/wingsky-1/dsh-plugin-hub/issues/598) chore(observe): 夜间质量报告 2026-09-05
+- [592](https://github.com/wingsky-1/dsh-plugin-hub/issues/592) refactor(gate): CRAP 圈复杂度门禁分阶段治理：实现 --diff 增量防劣化与 Top 超级函数专项消峰
+- [590](https://github.com/wingsky-1/dsh-plugin-hub/issues/590) docs(dsh-mem0): 长期记忆系统全生命周期架构演进方案与决策全纪录
+- [589](https://github.com/wingsky-1/dsh-plugin-hub/issues/589) fix(dsh-provider-usage): 趋势图 Y 域按单段最大值而非桶堆叠合计推导,轴顶小于区间峰值(\#571 遗留)
+- [588](https://github.com/wingsky-1/dsh-plugin-hub/issues/588) feat(dsh-mem0): 设置页 LLM 复用 DSH 提供商模型与向量模型本地化精简
+- [587](https://github.com/wingsky-1/dsh-plugin-hub/issues/587) \[feature\] \[meta\] 仓库工程、文档与代码体系阶段性优化跟踪（Meta）
+- [586](https://github.com/wingsky-1/dsh-plugin-hub/issues/586) refactor(ci): 下沉 CI 复杂调度与路径解析脚本至 scripts/ci/
+- [585](https://github.com/wingsky-1/dsh-plugin-hub/issues/585) docs: 消除架构文档中硬编码代码行号引用与规范冗余去重
+- [584](https://github.com/wingsky-1/dsh-plugin-hub/issues/584) refactor(client): 客户端 Settings 插槽模块开启 TSX 语法支持，消除手工 React.createElement
+- [583](https://github.com/wingsky-1/dsh-plugin-hub/issues/583) fix(dsh-lan-proxy): 将 schemastery 从 dependencies 移入 devDependencies 维持零运行时依赖
+- [581](https://github.com/wingsky-1/dsh-plugin-hub/issues/581) feat(dsh-mem0): 会话首轮智能记忆预检索与上下文动态注入（阶段三）
+- [579](https://github.com/wingsky-1/dsh-plugin-hub/issues/579) fix(ci): 修复 overlay-baseline.mjs 缺失 mkdtempSync 导入错误（\#572 后续修复）
+- [572](https://github.com/wingsky-1/dsh-plugin-hub/issues/572) refactor(ci): 变异测试增量基线改走 Orphan 孤立分支存储，剥离 main 代码树巨型 JSON
+- [570](https://github.com/wingsky-1/dsh-plugin-hub/issues/570) feat(dsh-mem0): 新增 mem0 长期记忆系统插件方案设计与评审
+- [569](https://github.com/wingsky-1/dsh-plugin-hub/issues/569) fix(dsh-mcp-manager): 能力目录无描述——middleware 采集的摘要注入端读不到（两套缓存数据结构不通）
+- [564](https://github.com/wingsky-1/dsh-plugin-hub/issues/564) fix(dsh-web-file-preview): 客户端 el() 漏处理 attrs 嵌套键——tab data-mode/aria-label/title 全量丢失，tab 高亮从未工作
+- [563](https://github.com/wingsky-1/dsh-plugin-hub/issues/563) fix(dsh-web-file-preview): 交互式预览 iframe 未充满面板——.fwp-html-wrap flex 项宽度塌缩（\#507 回归）
+- [559](https://github.com/wingsky-1/dsh-plugin-hub/issues/559) \[Bug\] dsh-notifier：DSH Desktop（web GUI）下审批（approval/request）通知完全不触发；提问/任务完成正常
+- [556](https://github.com/wingsky-1/dsh-plugin-hub/issues/556) docs: 核心优势用量条补使用趋势并精简第一句
+- [554](https://github.com/wingsky-1/dsh-plugin-hub/issues/554) docs: 核心优势节补通知中心与用量统计新功能
+- [552](https://github.com/wingsky-1/dsh-plugin-hub/issues/552) fix(dsh-lan-proxy): 移动端频繁 WS 断开重连——压缩开关与桥接保活强耦合，清空 wsCompressPaths/关压缩即丢上游 Pong 代答
+- [550](https://github.com/wingsky-1/dsh-plugin-hub/issues/550) docs: 主 README 插件描述与结构优化（对齐各包当前功能面）
+- [549](https://github.com/wingsky-1/dsh-plugin-hub/issues/549) \[bug\]\[dsh-web-file-preview\] HTML 预览外链子资源（css/js/img）在真实浏览器下被 loopback 围栏 403——多文件工程静态预览失效
+- [544](https://github.com/wingsky-1/dsh-plugin-hub/issues/544) feat(dsh-provider-usage): 日报/周报/月报默认提示词年报化重写（听歌年报风格）
+- [543](https://github.com/wingsky-1/dsh-plugin-hub/issues/543) fix(dsh-provider-usage): 设置页移动端适配失效——role=navigation 触发宿主弹窗适配排除
+- [541](https://github.com/wingsky-1/dsh-plugin-hub/issues/541) chore(observe): 夜间质量报告 2026-09-04
+- [534](https://github.com/wingsky-1/dsh-plugin-hub/issues/534) fix(dsh-provider-usage): 通知类型注入 cordis 4 姿势失效——optionalNotifier 属性访问恒抛错，kind 从未注册
+- [532](https://github.com/wingsky-1/dsh-plugin-hub/issues/532) \[feature\] dsh-provider-usage 设置页多 tab + 报告模型下拉可选 + 用量年报化（\#503 增强轮）
+- [531](https://github.com/wingsky-1/dsh-plugin-hub/issues/531) fix(dsh-provider-usage): 保存报告配置立即触发未生成周期——首次启用应从下一锚点开始
+- [529](https://github.com/wingsky-1/dsh-plugin-hub/issues/529) fix(dsh-mcp-manager): ws\_mcp\_call 错误信息双重包装——detail 建议与 ws\_mcp\_call: 前缀重复
+- [528](https://github.com/wingsky-1/dsh-plugin-hub/issues/528) fix(dsh-lan-proxy): SSE 等长响应经代理断开后上游连接不销毁——notifier 连接顶格 16（客户端断开断连传播缺失）
+- [527](https://github.com/wingsky-1/dsh-plugin-hub/issues/527) fix(dsh-notifier): 通知事件路由与免打扰豁免中未启用频道/事件可点选，应置灰不可点
+- [524](https://github.com/wingsky-1/dsh-plugin-hub/issues/524) test(dsh-provider-usage): 客户端产物路由字面量与 ROUTES 全集对比断言
+- [517](https://github.com/wingsky-1/dsh-plugin-hub/issues/517) \[feature\] \[meta\] dsh-verify-isolated 隔离验证 skill 演进（Meta）
+- [515](https://github.com/wingsky-1/dsh-plugin-hub/issues/515) \[bug\] \[dsh-notifier\]\[dsh-mcp-manager\] SSE 半开连接无主动回收：关页面后 sseConnections 仍顶格 maxConnections（\#330 后继增强）
+- [514](https://github.com/wingsky-1/dsh-plugin-hub/issues/514) feat(dsh-notifier): 本机脚本独立端口入口 + per-caller token + 受限模型工具（\#366 M3 剩余项）
+- [512](https://github.com/wingsky-1/dsh-plugin-hub/issues/512) \[dsh-mcp-manager\] ws\_mcp\_call 报错: value.isError is not a declared property (Python MCP 服务器, 如 FastMCP)
+- [510](https://github.com/wingsky-1/dsh-plugin-hub/issues/510) \[bug\]\[dsh-notifier\] historyFile/statusFile 不感知 DSH\_HOME——隔离验证读真实 ~/.dsh 数据（dsh-verify-isolated 盲区）
+- [508](https://github.com/wingsky-1/dsh-plugin-hub/issues/508) feat(dsh-notifier): 通知中心 UI/UX 现代化 + webhook 频道（安卓推送）（v0.2.2 方向一）
+- [507](https://github.com/wingsky-1/dsh-plugin-hub/issues/507) feat(dsh-web-file-preview): HTML 预览支持交互式预览（opt-in 脚本执行）——当前 sandbox 无 allow-scripts 纯前端 mock 无法交互
+- [505](https://github.com/wingsky-1/dsh-plugin-hub/issues/505) \[meta\] v0.2.2 版本目标：通知中心 UI/UX 改进 + 安卓推送 webhook；用量使用趋势与日报/周报/月报
+- [503](https://github.com/wingsky-1/dsh-plugin-hub/issues/503) feat(dsh-provider-usage): 会话用量「日/周/月」使用趋势 + 定时报告 + 设置面板 UI 现代化
+- [495](https://github.com/wingsky-1/dsh-plugin-hub/issues/495) chore(observe): 夜间质量报告 2026-09-03
+- [486](https://github.com/wingsky-1/dsh-plugin-hub/issues/486) fix(dsh-web-file-preview): 宿主三级定位 + 权威路径回传——目录不准的相对引用可搜索预览（含 fdir 通用遍历选型）
+- [482](https://github.com/wingsky-1/dsh-plugin-hub/issues/482) docs(meta): agents 角色规程 CREATE 化 + 公共协议优化
+- [479](https://github.com/wingsky-1/dsh-plugin-hub/issues/479) \[bug\] md 以相对路径打开时文内相对图片与文件链接全部无法预览
+- [478](https://github.com/wingsky-1/dsh-plugin-hub/issues/478) \[tech-debt\]\[scripts\] d.ts X1 机制补文档与深层路径/retired 残留测试（\#378 分诊 T15）
+- [477](https://github.com/wingsky-1/dsh-plugin-hub/issues/477) \[tech-debt\]\[client\] injectStyle ×3+1 变体——参数化 ensureStyle 收敛（\#378 分诊 T14）
+- [476](https://github.com/wingsky-1/dsh-plugin-hub/issues/476) \[tech-debt\]\[shared\] mcp-manager-service 契约变更无独立门禁——service-contract 测试（\#378 分诊 T13）
+- [475](https://github.com/wingsky-1/dsh-plugin-hub/issues/475) \[tech-debt\]\[shared\] plugin-skeleton.definePlugin 无生产调用——试点迁移或归档（\#378 分诊 T12）
+- [474](https://github.com/wingsky-1/dsh-plugin-hub/issues/474) \[tech-debt\]\[docs\] docs:check 未启 --strict-en 且 verify-docs.ts 不入 typecheck（\#378 分诊 T11）
+- [473](https://github.com/wingsky-1/dsh-plugin-hub/issues/473) \[tech-debt\]\[routes\] loopback+method 围栏样板 60+ 处——低阶 guardLoopbackMethod 分批收敛（\#378 分诊 T9）
+- [472](https://github.com/wingsky-1/dsh-plugin-hub/issues/472) \[tech-debt\]\[shared\] sseData ×3 收敛 shared/host-utils.js——先定 payload 契约（\#378 分诊 T8）
+- [471](https://github.com/wingsky-1/dsh-plugin-hub/issues/471) \[tech-debt\]\[config\] 配置平行事实源——包内字段覆盖矩阵门禁（\#378 分诊 T7）
+- [470](https://github.com/wingsky-1/dsh-plugin-hub/issues/470) \[tech-debt\]\[notifier\] 配置读透传/写丢弃未知键语义分裂——声明前向兼容策略（\#378 分诊 T6）
+- [469](https://github.com/wingsky-1/dsh-plugin-hub/issues/469) \[tech-debt\]\[notifier\] visibilitychange 匿名监听无卸载——具名 handler + disposer 移除（\#378 分诊 T5）
+- [468](https://github.com/wingsky-1/dsh-plugin-hub/issues/468) \[tech-debt\]\[notifier\] 中断迁移以「任意 user 值存在」为完成标志——逐字段补写/marker（\#378 分诊 T3）
+- [467](https://github.com/wingsky-1/dsh-plugin-hub/issues/467) \[tech-debt\]\[lan-proxy\] TLS 单边清除留半套证书——固化成对语义（\#378 分诊 T2）
+- [466](https://github.com/wingsky-1/dsh-plugin-hub/issues/466) feat(dsh-verify-isolated): 多会话并行浏览器验证硬隔离——skill 自带独立浏览器实例（raw CDP 零依赖 + 三平台内核探测）
+- [465](https://github.com/wingsky-1/dsh-plugin-hub/issues/465) \[bug\] dsh-codegraph codegraph\_status 工具调用失败：unknown option '--path'（CLI status 只接受位置参数）
+- [461](https://github.com/wingsky-1/dsh-plugin-hub/issues/461) chore(dsh-plugin-hub): PR \#460 评审遗留项汇总（\#378 实施方案）
+- [459](https://github.com/wingsky-1/dsh-plugin-hub/issues/459) chore(observe): 夜间质量报告 2026-09-02
+- [457](https://github.com/wingsky-1/dsh-plugin-hub/issues/457) \[feature\]system-reminder注入过于频繁
+- [443](https://github.com/wingsky-1/dsh-plugin-hub/issues/443) 适配上游 dsh 0.1.2-alpha.4：Session.events 移除 + peer/catalog 版本锁定策略（v0.2.1）
+- [440](https://github.com/wingsky-1/dsh-plugin-hub/issues/440) \[tech-debt\]\[meta\] 观察期开关分散 6 处靠注释互指——建议收敛到 gauntlet.config.json 单一开关
+- [439](https://github.com/wingsky-1/dsh-plugin-hub/issues/439) \[tech-debt\]\[meta\] 根 stryker.config.json 阶段一遗留：lib 级 mutate 与 CI 段配置口径脱节
+- [438](https://github.com/wingsky-1/dsh-plugin-hub/issues/438) \[tech-debt\]\[meta\] 门禁口径与 worktree 命名三处漂移：四连/五连门禁 + dsh-hub-task/wt/pr 三种写法
+- [437](https://github.com/wingsky-1/dsh-plugin-hub/issues/437) \[tech-debt\]\[deps\] 未声明依赖依靠 root hoisting：http-proxy/selfsigned/mime 消费包未声明，删 root devDep 即断链
+- [436](https://github.com/wingsky-1/dsh-plugin-hub/issues/436) \[tech-debt\]\[refactor\] 跨包重复：notifier/lan-proxy settings.ts 复刻 shared/installSettingsNamespace + warnLog 两份
+- [435](https://github.com/wingsky-1/dsh-plugin-hub/issues/435) \[tech-debt\]\[ci\] release.yml 发布管线 action 未 pin SHA——供应链风险最高面在断言盲区
+- [434](https://github.com/wingsky-1/dsh-plugin-hub/issues/434) \[docs\] 全量文档复核优化：适配计划闭合 + 门禁状态描述与现状对齐 + 中英/段号等一致性修复
+- [433](https://github.com/wingsky-1/dsh-plugin-hub/issues/433) \[meta\]\[ci\] observe 调度重设计：全量构建改北京 4 点 + 增量构建四班次（12/16/20/24，有变化即 PR）
+- [432](https://github.com/wingsky-1/dsh-plugin-hub/issues/432) fix(ci): docs-only PR 仍触发全量门禁——AGENTS.md 漏在 ci.yml global 面（\#429 回归）
+- [428](https://github.com/wingsky-1/dsh-plugin-hub/issues/428) docs(dsh-verify-isolated): skill 文档脚本路径写法修复——写死 npm 副本路径，link/checkout 形态下无法定位脚本
+- [427](https://github.com/wingsky-1/dsh-plugin-hub/issues/427) chore(dsh-notifier): PR \#424/\#425 评审遗留项汇总
+- [426](https://github.com/wingsky-1/dsh-plugin-hub/issues/426) feat(dsh-notifier): bark 实例新增 levels（kind→level 映射矩阵），提问等关键事件可按类型提级
+- [423](https://github.com/wingsky-1/dsh-plugin-hub/issues/423) \[feature\] \[meta\] 消除测试双份手工同步：30 个 \*.src.test.ts 副本改为自动生成/复用（\#276 遗留）
+- [421](https://github.com/wingsky-1/dsh-plugin-hub/issues/421) feat(dsh-notifier): 免打扰豁免支持选择全部内置事件（扩 QUIET\_ALLOW\_KINDS 至 6 项 + 跟随已启用快捷项）
+- [419](https://github.com/wingsky-1/dsh-plugin-hub/issues/419) fix(dsh-provider-usage): sessions.list 快照任意变更触发 /stats 高频调用——detect 改为 diff 语义 + modelCatalog 官方同款缓存
+- [418](https://github.com/wingsky-1/dsh-plugin-hub/issues/418) fix(dsh-notifier): 设置面板三处布局收敛——频道 tab 去重复保存/权限状态入浏览器卡/动作并入历史区
+- [417](https://github.com/wingsky-1/dsh-plugin-hub/issues/417) \[tech-debt\] 注入上下文优化遗留项汇总——codegraph 调用探针 + 纪律/catalog 引导收敛（依赖 \#413）
+- [414](https://github.com/wingsky-1/dsh-plugin-hub/issues/414) \[refactor\] 注入上下文文本优化——MCP\_GUIDANCE 精简 + codegraph/ws\_mcp\_\* 描述负向锚与去重（安全范围）
+- [413](https://github.com/wingsky-1/dsh-plugin-hub/issues/413) \[feature\] \[dsh-mcp-manager\] all 模式中间层接管 runtime 注入的封装定义服务器（消除 mcp\_\_ 前缀直呼）
+- [412](https://github.com/wingsky-1/dsh-plugin-hub/issues/412) \[bug\] \[dsh-mcp-manager\] 移动端切后台切回后项目级 MCP 未连接，刷新/连接无效
+- [409](https://github.com/wingsky-1/dsh-plugin-hub/issues/409) chore(observe): 夜间质量报告 2026-09-01
+- [406](https://github.com/wingsky-1/dsh-plugin-hub/issues/406) \[dsh-notifier\] 观察项：设置页 section 图标依赖宿主 settings.section icon 契约扩展（当前全部回落齿轮）
+- [405](https://github.com/wingsky-1/dsh-plugin-hub/issues/405) feat(dsh-notifier): 保存模型演进——保存接口按域拆分（频道/事件解耦）+ 串行写 + version 冲突拒绝与自动重拉
+- [402](https://github.com/wingsky-1/dsh-plugin-hub/issues/402) feat(dsh-notifier): 设置页 UI/UX 打磨——频道折叠 / 事件·频道双 Tab / Bark 展开提示 / 去 title / tab 标签 i18n
+- [401](https://github.com/wingsky-1/dsh-plugin-hub/issues/401) fix(dsh-mcp-manager): MCP 工具管理勾选即禁用，但勾选态显示打勾——应改为红色 × 表示禁用
+- [395](https://github.com/wingsky-1/dsh-plugin-hub/issues/395) chore(dsh-lan-proxy): PR \#386/\#394 评审遗留项汇总
+- [392](https://github.com/wingsky-1/dsh-plugin-hub/issues/392) chore(dsh-mcp-manager): PR \#391 评审遗留项汇总
+- [389](https://github.com/wingsky-1/dsh-plugin-hub/issues/389) \[bug\] "中间层模式"参数保存后重启dsh失效
+- [388](https://github.com/wingsky-1/dsh-plugin-hub/issues/388) \[bug\] \[dsh-web-file-preview\] 窄视口下预览 Modal 被宿主 dsh-web-mobile 对话框模板劫持,全屏/布局失效
+- [383](https://github.com/wingsky-1/dsh-plugin-hub/issues/383) fix(dsh-provider-usage): 胶囊不跟随会话 provider——客户端 ctx 服务未注入（inject 缺 sessions/remote + 误用 ctx.get）
+- [382](https://github.com/wingsky-1/dsh-plugin-hub/issues/382) fix(dsh-mcp-manager): 连接生命周期四题合一（runtime 重连失败 / 热更新竞态掉线 / all 模式前缀展示与禁用失效）
+- [381](https://github.com/wingsky-1/dsh-plugin-hub/issues/381) fix(dsh-mcp-manager): ws\_mcp\_list 调用报 invalid output（lossless JSON 校验失败）
+- [380](https://github.com/wingsky-1/dsh-plugin-hub/issues/380) feat(dsh-lan-proxy): injectToken 自动注入启动令牌（默认开启，含 401 重放自愈）
+- [379](https://github.com/wingsky-1/dsh-plugin-hub/issues/379) dsh-lan-proxy: 压缩桥接丢失认证头——0.1.2 起 /api/remote.mux 升级需 Cookie 认证，入白名单即失联
+- [378](https://github.com/wingsky-1/dsh-plugin-hub/issues/378) refactor(shared): 客户端 i18n 活绑定与浮窗定位纯函数抽 shared 复用（附全仓跨包重复盲扫清单）
+- [376](https://github.com/wingsky-1/dsh-plugin-hub/issues/376) feat(dsh-verify-isolated): verify-isolated.sh 参数化 dsh 入口 + 遥测/回环加固（--dsh/DSH\_TELEMETRY\_DISABLED/--host）
+- [375](https://github.com/wingsky-1/dsh-plugin-hub/issues/375) chore(health): 周度健康报告 2026-08-31
+- [373](https://github.com/wingsky-1/dsh-plugin-hub/issues/373) chore(observe): 夜间质量报告 2026-08-31
+- [366](https://github.com/wingsky-1/dsh-plugin-hub/issues/366) feat(notifier): 通知中心化改造跟踪 —— Service 化 + 频道 SPI + 动态 kind + 独立设置 tab
+- [363](https://github.com/wingsky-1/dsh-plugin-hub/issues/363) \[dsh-codegraph\] 封装 6 个裸名纪律工具：impact/node/callers/callees/search/files（强制 sync + projectPath 补全）
+- [362](https://github.com/wingsky-1/dsh-plugin-hub/issues/362) \[dsh-mcp-manager\] 中间层工具可见范围与空返回误导：ws\_mcp\_list 过滤无命中谎报「未配置」+ global 服务器隐身无指引（评审已复核）
+- [359](https://github.com/wingsky-1/dsh-plugin-hub/issues/359) \[bug\] 运行时注入的 MCP 服务器不进能力目录 + dsh-codegraph 纪律注入与目录重叠且位置不可控
+- [356](https://github.com/wingsky-1/dsh-plugin-hub/issues/356) \[bug\] dsh-codegraph: codegraph\_explore 工具注册字段名错误（inputSchema 应为 parameters），schema 投影必报错
+- [354](https://github.com/wingsky-1/dsh-plugin-hub/issues/354) chore(observe): 夜间质量报告 2026-08-30
+- [350](https://github.com/wingsky-1/dsh-plugin-hub/issues/350) chore(dsh-web-file-preview): PR \#349 评审遗留项汇总（F6 全屏降级来源 / F11 混用窗口 / F12 阈值常量）
+- [348](https://github.com/wingsky-1/dsh-plugin-hub/issues/348) \[feature\] \[meta\] 插件集多语言（i18n）能力：复用上游 dsh-client-locale 框架（dsh v0.1.2-alpha.1 基线）
+- [345](https://github.com/wingsky-1/dsh-plugin-hub/issues/345) \[feature\] \[dsh-provider-usage\] 余额卡片头部副标题精简：DeepSeek 官方（CNY）折叠进 title 悬停提示，避免同排挤压
+- [344](https://github.com/wingsky-1/dsh-plugin-hub/issues/344) \[feature\] \[dsh-web-file-preview\] 预览弹窗支持全屏按钮 + 文件大小上限提升至 20M
+- [342](https://github.com/wingsky-1/dsh-plugin-hub/issues/342) \[meta\] 变异测试二次拆段评估：mcp-manager s1 / provider-usage s3 / notifier 单段超过 2 分钟
+- [335](https://github.com/wingsky-1/dsh-plugin-hub/issues/335) chore(dsh-notifier): PR \#334 评审遗留项汇总（背压写缓冲 + P2 技术债）
+- [331](https://github.com/wingsky-1/dsh-plugin-hub/issues/331) chore(observe): 夜间质量报告 2026-08-29
+- [330](https://github.com/wingsky-1/dsh-plugin-hub/issues/330) \[Bug\]\[dsh-notifier\] SSE 连接泄漏：仅 2 台设备却显示「在线 24 个连接」，连接表只增不减
+- [329](https://github.com/wingsky-1/dsh-plugin-hub/issues/329) \[feature\] 引入 codegraph MCP + worktree 开发纪律：mcp-manager 核心化（ctx.mcpManager service）+ dsh-codegraph 插件（分阶段子任务跟踪）
+- [325](https://github.com/wingsky-1/dsh-plugin-hub/issues/325) \[dsh-mcp-manager\] 后续观察：方案 B（setSession 严格幂等 + findProjectRoot realpath 归一化）
+- [324](https://github.com/wingsky-1/dsh-plugin-hub/issues/324) \[bug\] \[dsh-mcp-manager\] 多页面场景下 GET /api/dsh-mcp/servers 高频自激循环（切换工作目录后持续 500ms 一次）
+- [323](https://github.com/wingsky-1/dsh-plugin-hub/issues/323) 适配上游 dsh 0.1.2-alpha.1：dsh-client-runtime / APIProxy 移除，受影响包适配清单
+- [322](https://github.com/wingsky-1/dsh-plugin-hub/issues/322) \[meta\] CI path-filter 盲区：stryker.conf.d/\*\* 段配置变更无法触发对应包 mutation（smart triggering）
+- [321](https://github.com/wingsky-1/dsh-plugin-hub/issues/321) chore(observe): 夜间质量报告 2026-08-29
+- [319](https://github.com/wingsky-1/dsh-plugin-hub/issues/319) chore(observe): 夜间质量报告 2026-08-28
+- [316](https://github.com/wingsky-1/dsh-plugin-hub/issues/316) \[test\] \[meta\] mutation 分段重均衡：provider-usage s3 拆分为 s3/s4（\#220 方案 A 续）
+- [315](https://github.com/wingsky-1/dsh-plugin-hub/issues/315) \[test\] smoke/unit 测试时序整改：固定 sleep 等响应模式系统性收敛（\#217 纪律全面落地）
+- [313](https://github.com/wingsky-1/dsh-plugin-hub/issues/313) \[test\] \[dsh-provider-usage\] smoke 固定 sleep 竞态 flake：async handler 未 await 即读 payload（\#310 CI 复现）
+- [312](https://github.com/wingsky-1/dsh-plugin-hub/issues/312) \[feature\] \[dsh-mcp-manager\] 中间层缺少 ws\_mcp\_list / ws\_mcp\_detail——无法列出全部 MCP 服务器与工具、无法查询单工具参数 schema
+- [308](https://github.com/wingsky-1/dsh-plugin-hub/issues/308) 连接挂起：手机端切后台后经 lan-proxy 访问的三个接口/SSE 挂起，锁内取数断连不释放
+- [305](https://github.com/wingsky-1/dsh-plugin-hub/issues/305) feat(dsh-verify-isolated): 隔离验证 skill 插件包（registerProvider 随装随用）+ CI 包清单单一事实源重构
+- [304](https://github.com/wingsky-1/dsh-plugin-hub/issues/304) chore(observe): 夜间质量报告 2026-08-27
+- [301](https://github.com/wingsky-1/dsh-plugin-hub/issues/301) \[bug\] \[dsh-provider-usage\] 启用适配器选择偶发漂移且持久化失败全程静默——重启后回退默认适配器
+- [293](https://github.com/wingsky-1/dsh-plugin-hub/issues/293) \[feature\] \[dsh-web-file-preview\] Mermaid 图支持点击放大查看（缩放 / 平移 / 双指捏合）
+- [292](https://github.com/wingsky-1/dsh-plugin-hub/issues/292) \[bug\] dsh-web-file-preview：Mermaid 解析失败时页面底部残留错误横幅
+- [290](https://github.com/wingsky-1/dsh-plugin-hub/issues/290) \[Bug\] 0.1.13 任务完成（done）通知静默丢失：isSubagentOf 访问未注入 ctx.agents 抛错 + agent 事件作用域过滤
+- [289](https://github.com/wingsky-1/dsh-plugin-hub/issues/289) chore(observe): 夜间质量报告 2026-08-26
+- [286](https://github.com/wingsky-1/dsh-plugin-hub/issues/286) refactor(mcp-manager): src/index.ts 模块化拆分——真分段前置（\#220 后续）
+- [276](https://github.com/wingsky-1/dsh-plugin-hub/issues/276) chore(meta): stryker mutate 区间漂移治理——区间自动化派生 + src 级 mutate spike 评估
+- [272](https://github.com/wingsky-1/dsh-plugin-hub/issues/272) fix(dsh-notifier): 超长会话 done 通知静默停止——hasNewEnd 依赖的 agent.session.events 快照疑似不再推进
+- [271](https://github.com/wingsky-1/dsh-plugin-hub/issues/271) chore(observe): 夜间质量报告 2026-08-26
+- [268](https://github.com/wingsky-1/dsh-plugin-hub/issues/268) \[bug\] \[meta\] 移动端切后台回前台页面卡住——半开连接排查与各插件可挂起接口清单
+- [255](https://github.com/wingsky-1/dsh-plugin-hub/issues/255) chore(observe): 夜间质量报告 2026-08-26
+- [246](https://github.com/wingsky-1/dsh-plugin-hub/issues/246) chore(dsh-subagent-model-inherit): PR \#240 评审遗留项汇总
+- [241](https://github.com/wingsky-1/dsh-plugin-hub/issues/241) ci(observe): 基线快照 PR 流水线永不自动执行——GITHUB\_TOKEN 建 PR 不触发 workflow run，每次需维护者人工点火
+- [238](https://github.com/wingsky-1/dsh-plugin-hub/issues/238) dsh-notifier (Windows): toast.ps1 lacks UTF-8 BOM (5.1 parse failure) and -Name=Value is never bound by PowerShell 5.1 -File — all Windows toasts broken (fixes included)
+- [235](https://github.com/wingsky-1/dsh-plugin-hub/issues/235) fix(dsh-mcp-manager): PR\#234 合入后 stryker.conf.d 分段行号漂移，main 观察 scope guard fail-loud
+- [231](https://github.com/wingsky-1/dsh-plugin-hub/issues/231) fix(dsh-provider-usage): 客户端 fetch 2s 硬超时先于宿主端 abort，远端慢时取数被误杀
+- [229](https://github.com/wingsky-1/dsh-plugin-hub/issues/229) \[meta\] \#204 基线收尾遗留观察（K12 根治验证 / push 触发稳定性 / 污染移除 / 提速后续）
+- [228](https://github.com/wingsky-1/dsh-plugin-hub/issues/228) \[feature\] \[dsh-mcp-manager\] 项目级 MCP 生命周期重构——连接池化 + 惰性启动 + 会话切换零副作用
+- [220](https://github.com/wingsky-1/dsh-plugin-hub/issues/220) \[meta\] 变异测试提速——concurrency 超订 / mutate 段拆分（增量基线后的下一阶段）
+- [219](https://github.com/wingsky-1/dsh-plugin-hub/issues/219) \[bug\] 设置卡片对齐官方仍有偏差——字号/padding/底色/chevron 尺寸（\#167 跟进）
+- [218](https://github.com/wingsky-1/dsh-plugin-hub/issues/218) \[bug\] 基线 collect 把测试运行时污染文件（packages/\*/undefined/\*\*）收入 main
+- [217](https://github.com/wingsky-1/dsh-plugin-hub/issues/217) \[meta\] K12 断言 CI flake——mutation-gate 矩阵并行全仓 smoke 端口竞争
+- [216](https://github.com/wingsky-1/dsh-plugin-hub/issues/216) docs(dsh-provider-usage): fetchTimeoutMs 固定 5s 后 README/architecture/契约注释仍称 2s 可配置——四处同步
+- [215](https://github.com/wingsky-1/dsh-plugin-hub/issues/215) \[feature\] \[dsh-provider-usage\] 图表渲染内置双实现且用户 mjs 无法复用——抽象共享渲染库 + 引导更新
+- [214](https://github.com/wingsky-1/dsh-plugin-hub/issues/214) \[feature\] \[dsh-provider-usage\] 适配器 name 全局互斥的代价：内置被迫 -builtin 改名、同名后到拒收、name 兼任历史存储键
+- [213](https://github.com/wingsky-1/dsh-plugin-hub/issues/213) \[feature\] \[dsh-provider-usage\] 用量面板 max-height 固定截断高密度适配器输出——按卡分页（v2 契约可选 panelCards 扩展）
+- [212](https://github.com/wingsky-1/dsh-plugin-hub/issues/212) fix(dsh-provider-usage): 热更新替换静默改写启用关系且不持久化，改名撞名后适配器静默丢失并误报成功
+- [206](https://github.com/wingsky-1/dsh-plugin-hub/issues/206) fix(dsh-provider-usage): 运行时 add 的自定义适配器不纳入热更新监视，编辑 mjs 永不生效
+- [204](https://github.com/wingsky-1/dsh-plugin-hub/issues/204) \[bug\] \[meta\] mutation-gate 增量基线缓存按 ref 隔离——PR 永远 miss 降级全量变异（\#178 增量链路对 PR 未生效）
+- [199](https://github.com/wingsky-1/dsh-plugin-hub/issues/199) chore(notifier): fork 型委派判定 PR\#197 复核闸 P2 遗留跟踪
+- [198](https://github.com/wingsky-1/dsh-plugin-hub/issues/198) \[feature\] \[dsh-provider-usage\] 内置 DeepSeek 官方用量适配器 + 胶囊峰谷时段倒计时
+- [194](https://github.com/wingsky-1/dsh-plugin-hub/issues/194) chore(observe): 夜间质量报告 2026-08-25
+- [192](https://github.com/wingsky-1/dsh-plugin-hub/issues/192) \[bug\] 注入的 MCP 目录 \`user/message\` 携带 \`text: undefined\`，导致会话 append 失败
+- [187](https://github.com/wingsky-1/dsh-plugin-hub/issues/187) \[feature\] \[meta\] CI 触发面收敛：mutation-gate 仅限 pull\_request，main 变异覆盖归夜间全量
+- [186](https://github.com/wingsky-1/dsh-plugin-hub/issues/186) \[bug\] provider-usage mutate 区间漂移——\#183 re-export 使 lib 行号偏移，F5 守卫夜间判红
+- [184](https://github.com/wingsky-1/dsh-plugin-hub/issues/184) \[bug\] provider-usage 两处可疑行为被二阶段测试钉死待裁决：maxAgeDays 负值无下限 / readAdapterState 字符串按索引展开
+- [181](https://github.com/wingsky-1/dsh-plugin-hub/issues/181) \[bug\] notifier 免打扰测试时间边界 flake：quietHours 00:00-23:59 在 23:59 这一分钟不覆盖
+- [179](https://github.com/wingsky-1/dsh-plugin-hub/issues/179) \[chore\] \[meta\] 变异测试耗时优化跟踪（mcp-manager &lt;2min / lan-proxy WS timeout 开销 / provider-usage）
+- [178](https://github.com/wingsky-1/dsh-plugin-hub/issues/178) \[feature\] \[meta\] Stryker 增量模式接入夜间链路（incremental）
+- [177](https://github.com/wingsky-1/dsh-plugin-hub/issues/177) chore(observe): 夜间质量报告 2026-08-24
+- [171](https://github.com/wingsky-1/dsh-plugin-hub/issues/171) docs: 归档 agent team 通用框架设计决策与讨论过程
+- [167](https://github.com/wingsky-1/dsh-plugin-hub/issues/167) \[bug\] 在插件分页添加的设置卡片外观表现与其他卡片不一致
+- [159](https://github.com/wingsky-1/dsh-plugin-hub/issues/159) \[feature\] \[meta\] loop 工作流持续改进跟踪（长开不闭，逐条记录）
+- [157](https://github.com/wingsky-1/dsh-plugin-hub/issues/157) chore(health): 周度健康报告 2026-08-24
+- [156](https://github.com/wingsky-1/dsh-plugin-hub/issues/156) \[bug\] \[dsh-provider-usage\] warmup 并发调用 getStats + 全局 mutex busy 短路导致多 provider 只有第一个采样
+- [153](https://github.com/wingsky-1/dsh-plugin-hub/issues/153) \[feature\] \[dsh-subagent-model-inherit\] 新插件：子 Agent 自动继承父会话模型与思考等级
+- [152](https://github.com/wingsky-1/dsh-plugin-hub/issues/152) \[feature\] \[meta\] Stryker 变异测试接入：dsh-web-file-preview
+- [151](https://github.com/wingsky-1/dsh-plugin-hub/issues/151) \[feature\] \[meta\] Stryker 变异测试接入：dsh-idle-archive
+- [150](https://github.com/wingsky-1/dsh-plugin-hub/issues/150) \[feature\] \[meta\] Stryker 变异测试接入：dsh-provider-usage
+- [149](https://github.com/wingsky-1/dsh-plugin-hub/issues/149) \[feature\] \[meta\] Stryker 变异测试接入：dsh-notifier
+- [148](https://github.com/wingsky-1/dsh-plugin-hub/issues/148) \[feature\] \[meta\] Stryker 变异测试接入：dsh-mcp-manager
+- [147](https://github.com/wingsky-1/dsh-plugin-hub/issues/147) \[feature\] \[meta\] Stryker 变异测试接入：dsh-lan-proxy
+- [131](https://github.com/wingsky-1/dsh-plugin-hub/issues/131) \[feature\] \[meta\] oss-loop 工作流落地（loop engine 形态重构维护编排层）
+- [128](https://github.com/wingsky-1/dsh-plugin-hub/issues/128) \[feature\] \[meta\] 浮窗（MCP 管理器 / 用量统计）手机端 / 平板端适配不足，按四角布局优化
+- [125](https://github.com/wingsky-1/dsh-plugin-hub/issues/125) bug(dsh-mcp-manager): 设置页保存按钮 POST /api/dsh-mcp/config 返回 400——解构 settings.update 丢 this 致 this.write undefined
+- [124](https://github.com/wingsky-1/dsh-plugin-hub/issues/124) \[docs\] 补隔离环境验证指导（独立 dsh web + 截图归档 docs/archive + issue/PR 双向引用）
+- [122](https://github.com/wingsky-1/dsh-plugin-hub/issues/122) fix(dsh-mcp-manager): 补设置页插件卡——设置页插件卡暴露 position/offset（\#106 A1 缺口）
+- [121](https://github.com/wingsky-1/dsh-plugin-hub/issues/121) \[决策\] CI 加强：Windows 构建 runner + 客户端改动截图证据门禁/模板
+- [120](https://github.com/wingsky-1/dsh-plugin-hub/issues/120) \[feature\] \[dsh-provider-usage\] /stats 慢远端取数健壮性：signal 接线 + fail-fast + 互斥/预热优化
+- [116](https://github.com/wingsky-1/dsh-plugin-hub/issues/116) fix(dsh-provider-usage): 用量统计胶囊去除避让逻辑，默认右上角右侧对齐且与 MCP 胶囊不冲突
+- [112](https://github.com/wingsky-1/dsh-plugin-hub/issues/112) fix(dsh-provider-usage): 凭据解析接入 DSH 通用凭据 seam——settings 驱动 credentials.resolve + V1 兜底
+- [111](https://github.com/wingsky-1/dsh-plugin-hub/issues/111) \[feature\] \[dsh-mcp-manager\] MCP 状态刷新收敛——去 GET /servers 反馈环，改事件标脏 + 单飞 + store
+- [110](https://github.com/wingsky-1/dsh-plugin-hub/issues/110) chore(dsh-lan-proxy): 移除自建 config.json + RPC 配置通道，统一走 settings.register 单一通道
+- [109](https://github.com/wingsky-1/dsh-plugin-hub/issues/109) feat(dsh-provider-usage): 用量胶囊位置可配置——设置页保存即热更新（SSE 广播）
+- [107](https://github.com/wingsky-1/dsh-plugin-hub/issues/107) fix(dsh-provider-usage): 内置提供商 deepseek-official 凭据链键名不兼容——用量取数恒 no-api-key
+- [106](https://github.com/wingsky-1/dsh-plugin-hub/issues/106) chore(dsh-mcp-manager): 简化 UI 配置接入方式，支持位置热更新
+- [105](https://github.com/wingsky-1/dsh-plugin-hub/issues/105) fix(dsh-provider-usage): /history 渲染缓存 + 历史存储卫生修复 + sanitizeHtml 实体编码绕过（三合一跟踪）
+- [104](https://github.com/wingsky-1/dsh-plugin-hub/issues/104) \[feature\] \[dsh-web-file-preview\] Markdown 预览支持 Mermaid 流程图
+- [99](https://github.com/wingsky-1/dsh-plugin-hub/issues/99) chore(scripts): 按职能彻底分目录，提升 scripts/ 可维护性
+- [98](https://github.com/wingsky-1/dsh-plugin-hub/issues/98) bug: Windows 下 pnpm build 失败——bundle-host.ts 用 execFileSync 调 esbuild CLI（.cmd 未带 shell）导致 EINVAL
+- [97](https://github.com/wingsky-1/dsh-plugin-hub/issues/97) feat(dsh-provider-usage): 重构为新契约体系（宿主端渲染 + 配置链 + 热更新 + 按天分片存储）
+- [94](https://github.com/wingsky-1/dsh-plugin-hub/issues/94) fix(dsh-notifier): 免打扰「出错」豁免失效——被拦截的错误仍开启/顺延错误合并窗口，豁免放行后的通知被合并分支零痕迹吞掉
+- [93](https://github.com/wingsky-1/dsh-plugin-hub/issues/93) \[决策\] 评估是否采纳 Gherkin/BDD 测试层
+- [92](https://github.com/wingsky-1/dsh-plugin-hub/issues/92) \[决策\] 引入 Stryker 变异测试（仅 self-written 函数）作为 CRAP 补强
+- [91](https://github.com/wingsky-1/dsh-plugin-hub/issues/91) \[决策\] 覆盖率口径修正：c8 排除 esbuild 内联 vendor，单独报告 self-written 覆盖
+- [88](https://github.com/wingsky-1/dsh-plugin-hub/issues/88) docs(dsh-provider-usage): 优化 mjs 适配器引导流程——按提供商类型分叉（大平台/coding plan/中转站）
+- [87](https://github.com/wingsky-1/dsh-plugin-hub/issues/87) fix(dsh-provider-usage): 适配器添加链路三处缺陷——~路径误拦/输入框纵向撑爆/慢远端并发占满（超时收紧2s）
+- [86](https://github.com/wingsky-1/dsh-plugin-hub/issues/86) feat(dsh-provider-usage): 用户适配器热更新——编辑文件后自动重新加载（ESM 缓存击穿 + mtime 追踪）
+- [85](https://github.com/wingsky-1/dsh-plugin-hub/issues/85) \[决策\] ci.yml：按 PR 改动仅跑受影响子包的 build/test/cov/crap（path-filter）
+- [83](https://github.com/wingsky-1/dsh-plugin-hub/issues/83) \[feature\] \[meta\] 单元测试分布对齐：每包补结构化单测
+- [82](https://github.com/wingsky-1/dsh-plugin-hub/issues/82) \[feature\] \[meta\] 清零 55 个未覆盖 CRAP 超阈热点并收紧阈值
+- [81](https://github.com/wingsky-1/dsh-plugin-hub/issues/81) \[feature\] \[meta\] 评估并试点 Gherkin/BDD 测试层
+- [80](https://github.com/wingsky-1/dsh-plugin-hub/issues/80) \[feature\] \[meta\] 引入 Stryker 变异测试（仅 self-written 函数）作为 CRAP 补强
+- [79](https://github.com/wingsky-1/dsh-plugin-hub/issues/79) \[feature\] \[meta\] 覆盖率口径修正：c8 排除 esbuild 内联 vendor，单独报告 self-written 覆盖
+- [76](https://github.com/wingsky-1/dsh-plugin-hub/issues/76) feat(notifier): 将通知设置整合进官方「插件-配置」页，移除侧边栏浮层
+- [74](https://github.com/wingsky-1/dsh-plugin-hub/issues/74) 用量设置页：适配器级开关交互 + 添加适配器仅需文件路径
+- [73](https://github.com/wingsky-1/dsh-plugin-hub/issues/73) 决策：HTML 预览改走临时本地服务器（多文件共用/生命周期/安全等多方面探究，不实现）
+- [72](https://github.com/wingsky-1/dsh-plugin-hub/issues/72) 决策：通过注入系统提示词增强 agent 代码块文件名（可行性探究，不实现）
+- [71](https://github.com/wingsky-1/dsh-plugin-hub/issues/71) fix(dsh-provider-usage): 对话中切换模型/提供商时用量胶囊不跟随变更
+- [69](https://github.com/wingsky-1/dsh-plugin-hub/issues/69) fix(dsh-provider-usage): 子代理会话视图误回落默认适配器 opencode-go——provider 检测未覆盖 session-backed subagent 拒绝路径
+- [67](https://github.com/wingsky-1/dsh-plugin-hub/issues/67) chore(meta): 维护编排工作流修订——20260822 维护轮主控复盘七项改进
+- [58](https://github.com/wingsky-1/dsh-plugin-hub/issues/58) \[feature\] \[meta\] oss-pipeline 补复核层：qa 角色接入状态机 + 按规模触发的代码级复核闸
+- [51](https://github.com/wingsky-1/dsh-plugin-hub/issues/51) \[feature\] \[meta\] 建立验证证据约定：插件界面改动须隔离环境实测并截图归档到 docs/archive
+- [49](https://github.com/wingsky-1/dsh-plugin-hub/issues/49) fix(dsh-notifier): fork 型委派子代理完成仍误报为任务完成——origin 判据未覆盖 parentSession+运行时归属路径
+- [48](https://github.com/wingsky-1/dsh-plugin-hub/issues/48) refactor: 删除非官方类型层 types/dsh.d.ts，宿主端全量切换官方类型导出
+- [47](https://github.com/wingsky-1/dsh-plugin-hub/issues/47) 决策：宿主端引入成熟开源库并构建期内联（依赖现代化）
+- [45](https://github.com/wingsky-1/dsh-plugin-hub/issues/45) fix(dsh-web-file-preview): md 预览内绝对路径/锚点链接点击整页跳转，未走 Modal 内原地渲染 + 返回
+- [44](https://github.com/wingsky-1/dsh-plugin-hub/issues/44) chore: 角色规程与 skill 参考文档的交叉引用补全
+- [42](https://github.com/wingsky-1/dsh-plugin-hub/issues/42) decision(agent): 引入覆盖率采集与 CRAP 卡点、health-report 周报（Gauntlet 一期）
+- [41](https://github.com/wingsky-1/dsh-plugin-hub/issues/41) \[Enhancement\] dsh-web-file-preview：预览 404 前在工作区内做 basename 兜底搜索
+- [38](https://github.com/wingsky-1/dsh-plugin-hub/issues/38) feat(dsh-provider-usage): 设置页按提供商重构（手风琴列表 + 展开页内启用/禁用/添加适配器）
+- [37](https://github.com/wingsky-1/dsh-plugin-hub/issues/37) \[Bug\] dsh-web-file-preview：点击文件名标签时解析成裸文件名而非完整路径（文件移动后报 404）
+- [36](https://github.com/wingsky-1/dsh-plugin-hub/issues/36) chore(scripts): 聚合包插件清单收敛为单一 manifest + deps 双向相等校验
+- [34](https://github.com/wingsky-1/dsh-plugin-hub/issues/34) docs(dsh-lan-proxy): health 响应 configDir 绝对路径经代理可见，需去除或披露
+- [33](https://github.com/wingsky-1/dsh-plugin-hub/issues/33) feat(dsh-lan-proxy): 设置卡片反馈链路改进（错误提示/effective 校准/压缩状态可见/label 关联）
+- [32](https://github.com/wingsky-1/dsh-plugin-hub/issues/32) fix(dsh-lan-proxy): smoke 收尾改显式 allSettled，防迟到异步失败假绿
+- [31](https://github.com/wingsky-1/dsh-plugin-hub/issues/31) 同步 self-dsh-plugin 主仓的 dsh-opencode-usage 改名（dsh-provider-usage）
+- [30](https://github.com/wingsky-1/dsh-plugin-hub/issues/30) \[tracking\] dsh-notifier: PR \#24 评审遗留项（尖括号邮箱 / AUMID 命名 / taskTitle 脱敏 / SHA 误伤）
+- [29](https://github.com/wingsky-1/dsh-plugin-hub/issues/29) dsh-opencode-usage: 维护清理（死代码群 / writeAdapterState 串行化 / 杂项）
+- [28](https://github.com/wingsky-1/dsh-plugin-hub/issues/28) dsh-opencode-usage: 测试与类型质量（bundle 字符串断言改行为级 / react shim 全 any / \@ts-nocheck）
+- [27](https://github.com/wingsky-1/dsh-plugin-hub/issues/27) dsh-opencode-usage: 设置面板体验（总览硬编码 provider / schema 可编辑但零消费 / slots 注入无清理）
+- [26](https://github.com/wingsky-1/dsh-plugin-hub/issues/26) dsh-opencode-usage: 适配器框架边界问题（timeoutMs 死配置 / v2 割接列错位 / 工厂 samplePoint 无长度校验）
+- [19](https://github.com/wingsky-1/dsh-plugin-hub/issues/19) feat(dsh-lan-proxy): 合并 dsh-gzip HTTP 响应压缩功能
+- [18](https://github.com/wingsky-1/dsh-plugin-hub/issues/18) refactor(meta): 代码文件行数分布优化与单文件规模护栏
+- [17](https://github.com/wingsky-1/dsh-plugin-hub/issues/17) fix(dsh-notifier): 修复 history 路由测试异步竞态导致的 CI 偶发失败
+- [16](https://github.com/wingsky-1/dsh-plugin-hub/issues/16) refactor(dsh-notifier): 引入官方 \@deepseek-ai/\* 类型，替换手写 AgentLite 最小面
+- [13](https://github.com/wingsky-1/dsh-plugin-hub/issues/13) 配套：第三方 license 归集进发布物（合规）
+- [12](https://github.com/wingsky-1/dsh-plugin-hub/issues/12) dsh-web-file-preview: 自写 MIME 表改为 mime
+- [11](https://github.com/wingsky-1/dsh-plugin-hub/issues/11) dsh-mcp-manager: 协议+传输层由自写改为官方 \@modelcontextprotocol/sdk
+- [10](https://github.com/wingsky-1/dsh-plugin-hub/issues/10) dsh-lan-proxy: HTTP/WS 转发由自写改为 http-proxy
+- [9](https://github.com/wingsky-1/dsh-plugin-hub/issues/9) dsh-lan-proxy: 自签证书由 openssl 子进程改为 selfsigned
+- [8](https://github.com/wingsky-1/dsh-plugin-hub/issues/8) 依赖现代化：引入成熟开源库替代自实现（Meta）
+- [7](https://github.com/wingsky-1/dsh-plugin-hub/issues/7) fix(dsh-notifier): isSubagentOf 只靠 delegationDepth 导致子代理完成误报为任务完成
+- [6](https://github.com/wingsky-1/dsh-plugin-hub/issues/6) \[feature\] dsh-notifier: 借助业界实践强化脱敏与系统通知通道
+- [4](https://github.com/wingsky-1/dsh-plugin-hub/issues/4) \[feature\] \[dsh-opencode-usage\] 按 Provider 适配 + 用户自定义 JS 注入：演进方案跟踪
+- [3](https://github.com/wingsky-1/dsh-plugin-hub/issues/3) \[feature\] dsh-web-file-preview：适配 rc8 \@ 引用（修 \@file 点击 404 + 支持 folder 提示）
+- [2](https://github.com/wingsky-1/dsh-plugin-hub/issues/2) \[dsh-notifier\] 0.1.8 存在 SSE 连接泄漏缺陷，请升级到 0.1.9 弃用 0.1.8
+- [1](https://github.com/wingsky-1/dsh-plugin-hub/issues/1) macos通知报错
