@@ -246,7 +246,6 @@ async function callFixture({ value, faces }: { value: unknown; faces?: ImageAdmi
     schemas: [{ name: "mcp__id-py__echo" }],
     execute: async () => ({ isError: false, content: [], value }),
   });
-  tools.register({ name: "ws_mcp_call" });
   tools.register({ name: "mcp__id-py__echo" });
   const mw = trackMw(new McpMiddleware(host as unknown as MiddlewareHost));
   const unit = makeUnit();
@@ -258,6 +257,7 @@ async function callFixture({ value, faces }: { value: unknown; faces?: ImageAdmi
     tools: {
       register: (def: ToolDefinition) => {
         registered.push(def);
+        tools.register(def);
         return () => {};
       },
       getAll: () => tools.getAll(),

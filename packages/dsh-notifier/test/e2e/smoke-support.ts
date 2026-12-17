@@ -21,6 +21,7 @@
  * 平台用例一律显式标记（`ctx.skip(cond, reason)`）并在用例名里写明「平台相关」，不做静默 skip
  * ——静默跳过的用例在 CI 上等于不存在。
  */
+import { randomUUID } from "node:crypto";
 import { execFile } from "node:child_process";
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { request } from "node:http";
@@ -188,6 +189,19 @@ let live: Mounted | null = null;
  */
 export async function mount(): Promise<Mounted> {
   const root = new Context();
+  // rc.3 的独立 WebServer 默认拒绝未装配认证服务的请求。此处仅模拟测试会话，
+  // 让通过认证的请求继续进入插件自己的 Host、来源和方法检查。
+  const session = new AbortController();
+  root.on("webserver/authorize", (req) => {
+    const auth =
+      req.headers instanceof Headers ? req.headers.get("authorization") : req.headers.authorization;
+    if (auth !== testAuth) return { kind: "deny", status: 401 };
+    // 测试用 Peer 只实现 HTTP 处理路径消费的生命周期信号。
+    const peer = { signal: session.signal } as NonNullable<
+      import("@deepseek-ai/dsh-host-webserver").WebAdmission & { kind: "allow" }
+    >["peer"];
+    return { kind: "allow", peer };
+  });
   root.provide("settings", { describe: () => [] });
   const webServer: Fiber = await root.plugin(WebServer, { host: "127.0.0.1", port: 0 });
   // 组合根的 `inject = ["webServer", "settings"]` 由 cordis 兜住，`await()` 返回时 7 条路由已经挂上。
@@ -205,6 +219,7 @@ export async function mount(): Promise<Mounted> {
     port,
     unmount: async () => {
       live = null;
+      session.abort();
       await plugin.dispose();
       await webServer.dispose();
     },
@@ -219,6 +234,8 @@ export function serviceOf(root: Context): NotifierService {
   if (service === undefined) throw new Error("服务面未挂上：组合根没有装配");
   return service;
 }
+
+const testAuth = "Bearer " + randomUUID();
 
 interface HttpResponse {
   readonly status: number;
@@ -239,7 +256,7 @@ export function send(
         port,
         path,
         method: options.method ?? "GET",
-        headers: { host: `127.0.0.1:${port}`, ...options.headers },
+        headers: { authorization: testAuth, host: `127.0.0.1:${port}`, ...options.headers },
       },
       (res) => {
         const chunks: Buffer[] = [];
@@ -296,7 +313,11 @@ export function openSse(port: number, path: string): Promise<SseConnection> {
         host: "127.0.0.1",
         port,
         path,
-        headers: { host: `127.0.0.1:${port}`, accept: "text/event-stream" },
+        headers: {
+          authorization: testAuth,
+          host: `127.0.0.1:${port}`,
+          accept: "text/event-stream",
+        },
       },
       (res) => {
         if (res.statusCode !== 200) {

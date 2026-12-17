@@ -251,7 +251,7 @@ function registerNestedPipelineCases() {
       activeExact = source.get!("mcp__id-py__echo", fixture.agent, fixture.toolStep);
       activeOther = source.get!("mcp__id-py__other", fixture.agent, fixture.toolStep);
       activeOtherAgent = source.get!("mcp__id-py__echo", otherAgent, fixture.toolStep);
-      activeReject = source.reject!("mcp__id-py__echo", true);
+      activeReject = source.reject!({ ...fixture.pipeline.inputs[0]!, name: "mcp__id-py__echo" });
       return {
         isError: false,
         content: [{ type: "text", text: "pipeline-result" }],
@@ -270,15 +270,19 @@ function registerNestedPipelineCases() {
     const source = fixture.pipeline.sources[0]!;
     expect(source.get!("mcp__id-py__echo", fixture.agent, fixture.toolStep)).toBeUndefined();
     expect(source.get!("mcp__id-py__other", fixture.agent, fixture.toolStep)).toBeUndefined();
-    expect(source.reject!("mcp__id-py__other", true)?.message).toContain(
-      "rejected unexpected tool",
-    );
-    expect(source.reject!("mcp__id-py__echo", false)?.message).toContain(
-      "requires an active enclosing execution token",
-    );
-    expect(source.reject!("mcp__id-py__echo", true)?.message).toContain(
-      "requires an active enclosing execution token",
-    );
+    expect(
+      source.reject!({ ...fixture.pipeline.inputs[0]!, name: "mcp__id-py__other" })?.message,
+    ).toContain("rejected unexpected tool");
+    expect(
+      source.reject!({
+        ...fixture.pipeline.inputs[0]!,
+        name: "mcp__id-py__echo",
+        parent: undefined,
+      })?.message,
+    ).toContain("requires an active enclosing execution token");
+    expect(
+      source.reject!({ ...fixture.pipeline.inputs[0]!, name: "mcp__id-py__echo" })?.message,
+    ).toContain("requires an active enclosing execution token");
 
     expect(source.get!("mcp__id-py__echo", otherAgent, fixture.toolStep)).toBeUndefined();
 

@@ -282,6 +282,7 @@ async function makeConcurrencyFixture(
     tools: {
       register: (definition: ToolDefinition) => {
         defs.push(definition);
+        fakeCtxTools.register(definition);
         return () => {};
       },
     },
